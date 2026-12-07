@@ -52,6 +52,12 @@ jobs:
           NEXT_PUBLIC_KIT_FORM_ID: ${{ vars.NEXT_PUBLIC_KIT_FORM_ID }}
         run: npx next build --webpack
 
+      # Vercel reads vercel.json from the commit it is about to deploy.
+      # gh-pages is only this static folder, so this file is not on master
+      # and does not affect manual production deploys. GitHub Pages ignores it.
+      - name: Stop Vercel from building gh-pages
+        run: printf '%s\n' '{"git":{"deploymentEnabled":false}}' > out/vercel.json
+
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

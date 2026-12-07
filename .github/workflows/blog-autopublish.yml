@@ -71,6 +71,12 @@ jobs:
           NEXT_PUBLIC_KIT_FORM_ID: ${{ vars.NEXT_PUBLIC_KIT_FORM_ID }}
         run: npx next build --webpack
 
+      # Same file as site-deploy. This job replaces gh-pages, so it must
+      # write the file too or the next publish would drop it.
+      - name: Stop Vercel from building gh-pages
+        if: steps.commit.outputs.changed == 'true'
+        run: printf '%s\n' '{"git":{"deploymentEnabled":false}}' > out/vercel.json
+
       - name: Publish to gh-pages
         if: steps.commit.outputs.changed == 'true'
         uses: peaceiris/actions-gh-pages@v4
