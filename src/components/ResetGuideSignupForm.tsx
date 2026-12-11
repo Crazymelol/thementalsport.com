@@ -17,6 +17,11 @@ function skoolLocation(formLocation: string): SkoolCommunityLocation {
 type ResetGuideSignupFormProps = {
     idPrefix?: string;
     formLocation?: string;
+    /** Public PDF path. Defaults to the Reset Between Points guide. */
+    pdfPath?: string;
+    submitLabel?: string;
+    downloadLabel?: string;
+    successLine?: string;
 };
 
 // Email signup for the free guide "The Reset Between Points". Uses the same
@@ -25,6 +30,10 @@ type ResetGuideSignupFormProps = {
 export default function ResetGuideSignupForm({
     idPrefix = 'reset-guide',
     formLocation = 'free_guide_reset',
+    pdfPath = RESET_GUIDE_PDF_PATH,
+    submitLabel = 'Get the guide',
+    downloadLabel = 'Download the guide (PDF)',
+    successLine = 'Download it below and keep it somewhere you can find it before training. The tracker on page 10 is made to be printed.',
 }: ResetGuideSignupFormProps) {
     const [firstName, setFirstName] = useState('');
     const [email, setEmail] = useState('');
@@ -60,14 +69,14 @@ export default function ResetGuideSignupForm({
                     <p className="font-black uppercase tracking-widest text-sm">Thank you. Your guide is ready.</p>
                 </div>
                 <p className="text-zinc-600 leading-relaxed">
-                    Download it below and keep it somewhere you can find it before training. The tracker on page 10 is made to be printed.
+                    {successLine}
                 </p>
                 <a
-                    href={RESET_GUIDE_PDF_PATH}
+                    href={pdfPath}
                     download
                     className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm hover:bg-black transition-colors"
                 >
-                    <Download className="w-4 h-4" /> Download the guide (PDF)
+                    <Download className="w-4 h-4" /> {downloadLabel}
                 </a>
                 <p className="text-xs text-zinc-500">
                     If you also get a confirmation email, that is from my email provider. Your download is already here.
@@ -116,7 +125,7 @@ export default function ResetGuideSignupForm({
                     disabled={status === 'loading'}
                     className="px-6 py-3 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm hover:bg-black transition-colors disabled:opacity-50"
                 >
-                    {status === 'loading' ? 'Sending...' : 'Get the guide'}
+                    {status === 'loading' ? 'Sending...' : submitLabel}
                 </button>
             </div>
             {status === 'error' && (
