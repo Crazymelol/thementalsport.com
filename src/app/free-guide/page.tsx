@@ -6,7 +6,7 @@ import ResetGuideSignupForm from '@/components/ResetGuideSignupForm';
 export const metadata: Metadata = {
     title: 'The Reset Between Points: Free Guide',
     description:
-        'A free 11-page guide to the 15-second mental reset that stops one mistake from becoming three. For fencers and athletes in any sport, with pages for coaches and parents and a printable tracker.',
+        'Free guide for athletes: how to reset after a mistake and get your focus back in seconds.',
     alternates: { canonical: '/free-guide' },
     openGraph: {
         title: 'The Reset Between Points: Free Guide',
