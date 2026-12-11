@@ -22,6 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${baseUrl}/for-clubs`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
         { url: `${baseUrl}/for-parents`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
         { url: `${baseUrl}/free-guide`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.85 },
+        { url: `${baseUrl}/tryouts`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+        { url: `${baseUrl}/pregame`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+        { url: `${baseUrl}/parent`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+        { url: `${baseUrl}/focus`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     ];
 
     const bookPages: MetadataRoute.Sitemap = books.map((book) => ({
