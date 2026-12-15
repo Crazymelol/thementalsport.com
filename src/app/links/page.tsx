@@ -81,6 +81,24 @@ export default function LinksPage() {
                     </TrackedLink>
                 </div>
 
+                <section className="space-y-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-[0.22em] text-zinc-500">Free one-page cheat sheets</h2>
+                    <div className="space-y-2 text-sm">
+                        <TrackedLink href="/tryouts" product="Tryout Day Checklist" className="block text-zinc-400 hover:text-white">
+                            Tryouts: stay calm and show your best
+                        </TrackedLink>
+                        <TrackedLink href="/pregame" product="5-Minute Pre-Game Routine" className="block text-zinc-400 hover:text-white">
+                            Pre-game: a calm, repeatable way to get ready
+                        </TrackedLink>
+                        <TrackedLink href="/parent" product="What to Say Before, During and After the Game" className="block text-zinc-400 hover:text-white">
+                            For parents: what to say before, during and after the game
+                        </TrackedLink>
+                        <TrackedLink href="/focus" product="3 Focus Resets" className="block text-zinc-400 hover:text-white">
+                            Focus: bring your attention back
+                        </TrackedLink>
+                    </div>
+                </section>
+
                 <section className="pt-2 space-y-4">
                     <h2 className="text-[10px] font-black uppercase tracking-[0.22em] text-zinc-500">More</h2>
                     <div className="space-y-4 text-sm">
