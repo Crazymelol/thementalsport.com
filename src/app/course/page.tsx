@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Lock, Award } from 'lucide-react';
 import { Metadata } from 'next';
 import CheckoutLink from '@/components/CheckoutLink';
-import { COURSE, COURSE_LESSON_COUNT, COURSE_PAGE_DRAFT } from '@/data/course';
+import { COURSE, COURSE_LESSON_COUNT, COURSE_PAGE_DRAFT, COURSE_SAMPLE_LESSON } from '@/data/course';
 
 export const metadata: Metadata = {
     title: 'The Mental Performance Protocol | 8-Module Course',
@@ -36,6 +36,16 @@ const included = [
     'Self-paced',
     'Lifetime access',
     `$${COURSE.price}, paid once`,
+];
+
+const sampleLessonSrc = `https://www.youtube.com/embed/${COURSE_SAMPLE_LESSON.youtubeId}?start=${COURSE_SAMPLE_LESSON.startSeconds}&end=${COURSE_SAMPLE_LESSON.endSeconds}&rel=0`;
+
+const purchaseFacts = [
+    'Watch the free 2-minute lesson above first.',
+    'You get 8 video modules (about 2 hours 50 minutes) plus one bonus, The 48-Day Mental Performance Protocol.',
+    'Self-paced, with lifetime access. $297, paid once, with no subscription.',
+    'What it takes: a few minutes of practice on most days. The course gives you the tools, and you do the training.',
+    'Not sure which product fits you? Start with the free guide at thementalsport.com/free-guide.',
 ];
 
 export default function CoursePage() {
@@ -124,6 +134,28 @@ export default function CoursePage() {
             </section>
 
             <section className="py-16 sm:py-24 container mx-auto px-6 max-w-3xl">
+                <div className="text-center mb-10 sm:mb-12">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 uppercase tracking-tighter">
+                        Watch a 2-minute lesson before you decide
+                    </h2>
+                    <p className="text-zinc-600 text-base sm:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+                        This short clip is taken from Module 1, Foundation: The Inner Game. See how I teach before you enroll.
+                    </p>
+                </div>
+                <div className="aspect-video w-full bg-zinc-950 border border-zinc-200">
+                    <iframe
+                        width="100%"
+                        height="100%"
+                        src={sampleLessonSrc}
+                        title="Sample lesson from Module 1, Foundation: The Inner Game"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowFullScreen
+                        className="w-full h-full"
+                    />
+                </div>
+            </section>
+
+            <section className="py-16 sm:py-24 container mx-auto px-6 max-w-3xl">
                 <div className="text-center mb-12 sm:mb-16">
                     <p className="text-xs font-black uppercase tracking-[0.3em] text-red-600 mb-4">Here&apos;s Everything You Get</p>
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 uppercase tracking-tighter">The Complete System</h2>
@@ -146,6 +178,22 @@ export default function CoursePage() {
                         {purchaseLabel} <ArrowRight className="w-4 h-4" />
                     </CheckoutLink>
                     <p className="text-zinc-400 text-xs mt-4">Lifetime access</p>
+                </div>
+            </section>
+
+            <section className="py-16 sm:py-24 bg-zinc-50 border-y border-zinc-200">
+                <div className="container mx-auto px-6 max-w-3xl">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 uppercase tracking-tighter mb-8">
+                        Know exactly what you&apos;re buying before you pay
+                    </h2>
+                    <ul className="space-y-4">
+                        {purchaseFacts.map((fact) => (
+                            <li key={fact} className="flex gap-4 items-start">
+                                <CheckCircle2 className="w-6 h-6 text-red-600 shrink-0 mt-1" />
+                                <p className="text-base sm:text-lg text-zinc-700 font-medium leading-relaxed">{fact}</p>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 

@@ -31,6 +31,15 @@ export const COURSE_PAGE_DRAFT = {
     bonuses: [`${COURSE_BONUS_NAME}. ${COURSE_BONUS_DESCRIPTION}`],
 } as const;
 
+// Sample lesson on /course. Unlisted Module 1 full cut, trimmed to the
+// Three Enemies + willpower passage so the embed starts and ends cleanly.
+export const COURSE_SAMPLE_LESSON = {
+    youtubeId: 'nJU2rU-UyGM',
+    title: 'The Mental Performance Protocol — Module 1: Foundation (Full)',
+    startSeconds: 530,
+    endSeconds: 670,
+} as const;
+
 // Highest-read posts from the Web Analytics review. Both flow-state URLs are
 // included: the site publishes two separate articles on that topic.
 export const COURSE_CTA_SLUGS = new Set([
