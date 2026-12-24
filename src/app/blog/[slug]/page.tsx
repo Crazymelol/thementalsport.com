@@ -11,6 +11,16 @@ import { COURSE_CTA_SLUGS } from '@/data/course';
 import ArticleSchema from '@/components/ArticleSchema';
 import ArticleFaq from '@/components/ArticleFaq';
 import SkoolCommunityCTA from '@/components/SkoolCommunityCTA';
+import ResetGuideEndBox from '@/components/ResetGuideEndBox';
+
+// End-of-post offer for these articles only. The footer course card is
+// skipped for them so this box is the single offer at the end of the post.
+const RESET_GUIDE_END_SLUGS = new Set([
+    'flow-state-how-to-enter',
+    'novak-djokovic-mental-routine',
+    'positive-self-talk-scripts-athletes',
+    'what-to-say-after-a-game',
+]);
 
 /*
  * Server Component
@@ -91,6 +101,7 @@ export default async function BlogPost({ params }: PageProps) {
     const seriesDay = isSeriesArticle(article) ? getSeriesDayNumber(article) : null;
     const leadWithCourse = COURSE_CTA_SLUGS.has(article.slug);
     const courseSplit = leadWithCourse ? splitAfterFirstSection(article.content) : null;
+    const showResetGuideEnd = RESET_GUIDE_END_SLUGS.has(article.slug);
 
     return (
         <main className="min-h-screen pt-32 pb-24 bg-white text-zinc-900 selection:bg-zinc-900 selection:text-white">
@@ -156,11 +167,13 @@ export default async function BlogPost({ params }: PageProps) {
                 {/* FAQ — visible Q&A that mirrors the FAQPage JSON-LD */}
                 <ArticleFaq items={article.faq} accent={accent} />
 
+                {showResetGuideEnd && <ResetGuideEndBox />}
+
                 {/* Footer / CTA */}
                 <div className="mt-20 pt-12 border-t border-zinc-200">
-                    {leadWithCourse && (courseSplit ? <CourseCTA /> : <CourseCTA prominent />)}
+                    {!showResetGuideEnd && leadWithCourse && (courseSplit ? <CourseCTA /> : <CourseCTA prominent />)}
                     <BookCTA book={book} />
-                    {!leadWithCourse && <CourseCTA />}
+                    {!showResetGuideEnd && !leadWithCourse && <CourseCTA />}
                     <NewsletterInline formLocation="blog" />
                     <div className="mt-12">
                         <SkoolCommunityCTA location="blog" />
