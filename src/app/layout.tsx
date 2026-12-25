@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import StickyBar from "@/components/StickyBar";
 import { Analytics } from "@vercel/analytics/react";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     default: "Giannis Notaras - Mental Performance Expert & Author",
     template: "%s | Giannis Notaras"
   },
-  description: "Performance expert helping athletes, executives, and students overcome mental hurdles. Author of 8 books on mental toughness, confidence, and peak performance.",
+  description: "Performance expert helping athletes and students overcome mental hurdles. Author of 8 books on mental toughness, confidence, and peak performance.",
   keywords: ["mental performance", "sports psychology", "mental toughness", "peak performance", "confidence building", "athlete mindset", "performance coaching", "Giannis Notaras"],
   authors: [{ name: "Giannis Notaras" }],
   creator: "Giannis Notaras",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     url: "https://thementalsport.com",
     siteName: "Giannis Notaras - Mental Performance Expert",
     title: "Giannis Notaras - Mental Performance Expert & Author",
-    description: "Performance expert helping athletes, executives, and students overcome mental hurdles. Author of 8 books on mental toughness, confidence, and peak performance.",
+    description: "Performance expert helping athletes and students overcome mental hurdles. Author of 8 books on mental toughness, confidence, and peak performance.",
     images: [
       {
         url: "/og-image.png",
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Giannis Notaras - Mental Performance Expert & Author",
-    description: "Performance expert helping athletes, executives, and students overcome mental hurdles.",
+    description: "Performance expert helping athletes and students overcome mental hurdles.",
     images: ["/og-image.png"],
     creator: "@giannisnotaras"
   },
@@ -74,6 +75,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Navbar />
         {children}
+        <Footer />
         <ExitIntentPopup />
         <StickyBar />
         <Analytics />

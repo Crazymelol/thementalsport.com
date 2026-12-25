@@ -44,7 +44,7 @@ When your child finds out they did not make the team, they will likely feel deva
 
 ## The Week After
 After the initial shock has passed, it's time to create a plan to move forward. This is an opportunity to teach your child about perseverance and hard work. Help them set specific, achievable goals for the next season or competition. 
-Studies show that having a growth mindset is essential for overcoming setbacks and achieving success. You can find more information on how to develop a growth mindset in [Nurturing Self-Worth](https://example.com/book) by Giannis Notaras.
+Studies show that having a growth mindset is essential for overcoming setbacks and achieving success. You can find more information on how to develop a growth mindset in [Nurturing Self-Worth](/book/nurturing-self-worth) by Giannis Notaras.
 
 ### Creating a Training Plan
 To turn this experience into a positive one, create a training plan with your child. This plan should include specific exercises and drills to improve their skills. You can find more information on how to create an effective training plan in our [sports parents playbook](/blog/sports-parents-playbook). 

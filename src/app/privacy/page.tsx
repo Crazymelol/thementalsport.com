@@ -14,7 +14,7 @@ export default function PrivacyPage() {
                 <div className="container mx-auto px-6 max-w-3xl">
                     <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-4">Legal</p>
                     <h1 className="text-5xl lg:text-6xl font-black uppercase tracking-tighter">Privacy Policy</h1>
-                    <p className="text-zinc-400 mt-4">Last updated: May 13, 2026</p>
+                    <p className="text-zinc-400 mt-4">Last updated: December 25, 2026</p>
                 </div>
             </section>
 
@@ -49,6 +49,7 @@ export default function PrivacyPage() {
                         <ul className="list-disc pl-6 space-y-2">
                             <li><strong>Kit (formerly ConvertKit)</strong> — to manage our email list. <a href="https://kit.com/privacy" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Kit Privacy Policy</a></li>
                             <li><strong>Vercel</strong> — to host our website. <a href="https://vercel.com/legal/privacy-policy" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Vercel Privacy Policy</a></li>
+                            <li><strong>Gumroad</strong> — product checkouts and payments are processed by Gumroad. Gumroad handles payment data. <a href="https://gumroad.com/privacy" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Gumroad Privacy Policy</a></li>
                             <li><strong>Amazon</strong> — books are sold and fulfilled by Amazon. Their privacy policy applies to book purchases.</li>
                             <li><strong>Pinterest, LinkedIn, Instagram</strong> — used for content distribution. Their respective privacy policies apply.</li>
                         </ul>

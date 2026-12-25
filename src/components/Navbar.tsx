@@ -4,32 +4,25 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
+const NAV_LINKS = [
+    { href: '/start-here', label: 'Start Here' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/course', label: 'Course' },
+    { href: '/about', label: 'About' },
+] as const;
+
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
-    // Handle scroll effect for navbar background
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 20) {
-                setScrolled(true);
-            } else {
-                setScrolled(false);
-            }
+            setScrolled(window.scrollY > 20);
         };
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-        e.preventDefault();
-        setIsOpen(false); // Close mobile menu if open
-        const element = document.getElementById(id);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
 
     return (
         <nav
@@ -39,93 +32,31 @@ export default function Navbar() {
                 }`}
         >
             <div className="container mx-auto px-6 flex items-center justify-between">
-                {/* Logo */}
                 <Link href="/" className="text-2xl font-black uppercase tracking-tighter custom-kerning">
                     The Mental Sport
                 </Link>
 
-                {/* Desktop Menu */}
                 <div className="hidden md:flex items-center space-x-8">
-                    <Link
-                        href="/books"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'
-                            }`}
-                    >
-                        Books
-                    </Link>
-                    <Link
-                        href="/course"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-red-500 transition-colors ${!scrolled && 'hover:text-red-400'}`}
-                    >
-                        Course
-                    </Link>
-                    <Link
-                        href="/start-here"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'}`}
-                    >
-                        Start Here
-                    </Link>
-                    <Link
-                        href="/for-parents"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'}`}
-                    >
-                        For Parents
-                    </Link>
-                    <Link
-                        href="/#offers"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-red-500 transition-colors ${!scrolled && 'hover:text-red-400'}`}
-                    >
-                        Work With Me
-                    </Link>
-                    <Link
-                        href="/about"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'
-                            }`}
-                    >
-                        About
-                    </Link>
-                    <Link
-                        href="/mental-performance"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'
-                            }`}
-                    >
-                        By Sport
-                    </Link>
-                    <Link
-                        href="/blog"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'
-                            }`}
-                    >
-                        Articles
-                    </Link>
-                    <Link
-                        href="/quiz"
-                        className="text-xs font-black uppercase tracking-[0.2em] text-red-500 hover:text-red-600 transition-colors"
-                    >
-                        Free Quiz
-                    </Link>
+                    {NAV_LINKS.map((item) => (
+                        <Link
+                            key={item.href}
+                            href={item.href}
+                            className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'}`}
+                        >
+                            {item.label}
+                        </Link>
+                    ))}
                     <Link
                         href="/free-guide"
-                        className={`text-xs font-black uppercase tracking-[0.2em] hover:text-zinc-500 transition-colors ${!scrolled && 'hover:text-zinc-300'}`}
-                    >
-                        Free Guide
-                    </Link>
-                    <button
-                        onClick={() => {
-                            // Scroll to footer
-                            const footer = document.querySelector('footer');
-                            footer?.scrollIntoView({ behavior: 'smooth' });
-                        }}
                         className={`px-6 py-2 rounded-none font-bold text-xs uppercase tracking-widest transition-all ${scrolled
                             ? 'bg-zinc-900 text-white hover:bg-black'
                             : 'bg-white text-zinc-900 hover:bg-zinc-200'
                             }`}
                     >
-                        Newsletter
-                    </button>
+                        Get the free guide
+                    </Link>
                 </div>
 
-                {/* Mobile Menu Button */}
                 <button
                     className="md:hidden p-2"
                     onClick={() => setIsOpen(!isOpen)}
@@ -135,74 +66,26 @@ export default function Navbar() {
                 </button>
             </div>
 
-            {/* Mobile Menu Dropdown */}
             {isOpen && (
                 <div className="absolute top-full left-0 w-full bg-stone-900 text-white py-6 shadow-xl md:hidden">
                     <div className="flex flex-col space-y-4 px-6">
-                        <Link
-                            href="/books"
-                            onClick={() => setIsOpen(false)}
-                            className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
-                        >
-                            Books
-                        </Link>
-                        <Link
-                            href="/#offers"
-                            onClick={() => setIsOpen(false)}
-                            className="text-2xl font-black uppercase tracking-tighter text-red-500 hover:text-red-400"
-                        >
-                            Work With Me
-                        </Link>
-                        <Link
-                            href="/start-here"
-                            onClick={() => setIsOpen(false)}
-                            className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
-                        >
-                            Start Here
-                        </Link>
-                        <Link
-                            href="/for-parents"
-                            onClick={() => setIsOpen(false)}
-                            className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
-                        >
-                            For Parents
-                        </Link>
-                        <a
-                            href="#about"
-                            onClick={(e) => scrollToSection(e, 'about')}
-                            className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
-                        >
-                            About
-                        </a>
-                        <Link
-                            href="/blog"
-                            className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
-                        >
-                            Articles
-                        </Link>
-                        <Link
-                            href="/quiz"
-                            onClick={() => setIsOpen(false)}
-                            className="text-2xl font-black uppercase tracking-tighter text-red-500 hover:text-red-400"
-                        >
-                            Free Quiz
-                        </Link>
+                        {NAV_LINKS.map((item) => (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsOpen(false)}
+                                className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
                         <Link
                             href="/free-guide"
                             onClick={() => setIsOpen(false)}
-                            className="text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
+                            className="text-2xl font-black uppercase tracking-tighter text-red-500 hover:text-red-400"
                         >
-                            Free Guide
+                            Get the free guide
                         </Link>
-                        <button
-                            className="text-left text-2xl font-black uppercase tracking-tighter text-white hover:text-zinc-400"
-                            onClick={() => {
-                                setIsOpen(false);
-                                document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
-                            }}
-                        >
-                            Newsletter
-                        </button>
                     </div>
                 </div>
             )}

@@ -64,7 +64,7 @@ The protocol below gives you a concrete roadmap. Follow each step for three week
 4. **Implement the physiological sigh** – When you notice a dip in energy, pause, inhale deeply through the mouth, then exhale slowly twice. Andrew Huberman notes this resets the nervous system in seconds.  
 5. **Apply self‑distanced self‑talk** – Before each practice, ask yourself, “What would a coach I respect say about today’s session?” Answer in the third person.  
 6. **Create a reset ritual** – End each day with a 5‑minute journal entry: what you learned, what you’ll improve tomorrow, and a gratitude note about the sport itself.  
-7. **Link to external support** – If the slump deepens, read the article on [how to reboot confidence after a slump](/blog/dealing-with-slums-confidence-reboot) and consider enrolling in [our performance course](/course) for structured guidance.  
+7. **Link to external support** – If the slump deepens, read the article on [how to reboot confidence after a slump](/blog/dealing-with-slumps-confidence-reboot) and consider enrolling in [our performance course](/course) for structured guidance.  
 
 Repeat the cycle. After three weeks you should notice sharper focus, higher training quality, and a renewed appetite for competition.  
 

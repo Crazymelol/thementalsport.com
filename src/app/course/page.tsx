@@ -41,11 +41,9 @@ const included = [
 const sampleLessonSrc = `https://www.youtube.com/embed/${COURSE_SAMPLE_LESSON.youtubeId}?start=${COURSE_SAMPLE_LESSON.startSeconds}&end=${COURSE_SAMPLE_LESSON.endSeconds}&rel=0`;
 
 const purchaseFacts = [
-    'Watch the free 2-minute lesson above first.',
-    'You get 8 video modules (about 2 hours 50 minutes) plus one bonus, The 48-Day Mental Performance Protocol.',
-    'Self-paced, with lifetime access. $297, paid once, with no subscription.',
+    '8 video modules (about 2 hours 50 minutes) plus one bonus, The 48-Day Mental Performance Protocol.',
+    'Self-paced, with lifetime access — $297 paid once, no subscription.',
     'What it takes: a few minutes of practice on most days. The course gives you the tools, and you do the training.',
-    'Not sure which product fits you? Start with the free guide at thementalsport.com/free-guide.',
 ];
 
 export default function CoursePage() {
@@ -193,6 +191,13 @@ export default function CoursePage() {
                                 <p className="text-base sm:text-lg text-zinc-700 font-medium leading-relaxed">{fact}</p>
                             </li>
                         ))}
+                        <li className="flex gap-4 items-start">
+                            <CheckCircle2 className="w-6 h-6 text-red-600 shrink-0 mt-1" />
+                            <p className="text-base sm:text-lg text-zinc-700 font-medium leading-relaxed">
+                                Not sure yet? Start with the free guide at{' '}
+                                <Link href="/free-guide" className="underline hover:text-zinc-950">/free-guide</Link>.
+                            </p>
+                        </li>
                     </ul>
                 </div>
             </section>
@@ -234,10 +239,6 @@ export default function CoursePage() {
                 </div>
             </section>
 
-            <footer className="bg-zinc-950 text-zinc-500 py-12 text-center text-sm border-t border-zinc-900">
-                <Link href="/" className="hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">← Back to The Mental Sport</Link>
-                <p className="mt-6">&copy; 2026 Giannis Notaras. Build The Mindset.</p>
-            </footer>
         </main>
     );
 }

@@ -4,11 +4,11 @@ import { getAllArticles } from '@/lib/blog';
 import Link from 'next/link';
 import { ArrowRight, Star } from 'lucide-react';
 import Image from 'next/image';
-import NewsletterWrapper from '@/components/NewsletterWrapper';
-import Hero3DBook from '@/components/Hero3DBook';
+import HeroResetGuide from '@/components/HeroResetGuide';
 import { offers } from '@/data/offers';
 import CheckoutLink from '@/components/CheckoutLink';
 import SkoolCommunityCTA from '@/components/SkoolCommunityCTA';
+import { COURSE_PAGE_DRAFT } from '@/data/course';
 
 
 const HOMEPAGE_BOOK_IDS = ['the-competition-protocol', 'mental-blocks', 'confidence-building'];
@@ -36,7 +36,7 @@ export default function AuthorHome() {
                         <div className="lg:col-span-7 text-center lg:text-left space-y-7">
                             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600/25 via-red-600/15 to-transparent border border-red-500/40 text-red-300 text-xs font-black uppercase tracking-[0.2em] rounded-full shadow-[0_0_20px_rgba(239,68,68,0.2)]">
                                 <Star className="w-3.5 h-3.5 fill-red-400 text-red-400" />
-                                <span>8 Flagship Books · Athletic Neuroscience Masterclass</span>
+                                <span>Free guide · The Reset Between Points</span>
                             </div>
 
                             <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black uppercase tracking-tighter leading-[0.92]">
@@ -54,9 +54,6 @@ export default function AuthorHome() {
                                 <Link href="/free-guide" className="w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white font-black hover:brightness-110 transition-all uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(239,68,68,0.4)] rounded-xl text-center">
                                     Get the free guide →
                                 </Link>
-                                <Link href="/books" className="w-full sm:w-auto px-8 py-4 border border-zinc-700 bg-zinc-900/60 backdrop-blur-md text-white font-black hover:border-zinc-400 hover:bg-zinc-800 transition-all uppercase tracking-widest text-sm flex items-center justify-center gap-2 rounded-xl">
-                                    Browse All 8 Books <ArrowRight className="w-4 h-4" />
-                                </Link>
                             </div>
 
                             <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-zinc-400 font-semibold uppercase tracking-wider">
@@ -66,9 +63,9 @@ export default function AuthorHome() {
                             </div>
                         </div>
 
-                        {/* RIGHT COLUMN: 3D FLOATING BOOK & VISUAL EFFECT */}
+                        {/* RIGHT COLUMN: FREE GUIDE COVER */}
                         <div className="lg:col-span-5 flex justify-center items-center">
-                            <Hero3DBook />
+                            <HeroResetGuide />
                         </div>
 
                     </div>
@@ -77,6 +74,57 @@ export default function AuthorHome() {
                 {/* Scroll Indicator */}
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-600 animate-bounce hidden md:block">
                     <ArrowRight className="w-5 h-5 rotate-90" />
+                </div>
+            </section>
+
+            {/* FREE GUIDE: The Reset Between Points */}
+            <section className="py-20 bg-zinc-50 border-b border-zinc-200">
+                <div className="container mx-auto px-6 max-w-4xl md:flex md:items-center md:justify-between gap-12">
+                    <div className="mb-8 md:mb-0">
+                        <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-400 mb-3">Free guide for coaches, parents and athletes</p>
+                        <h2 className="text-3xl md:text-4xl font-black text-zinc-900 uppercase tracking-tighter mb-4">The Reset Between Points</h2>
+                        <p className="text-zinc-600 leading-relaxed max-w-xl">
+                            A free 11-page guide to the 15-second mental reset that stops one mistake from becoming three. With pages for coaches and parents, and a printable tracker.
+                        </p>
+                    </div>
+                    <Link
+                        href="/free-guide"
+                        className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm hover:bg-black transition-colors whitespace-nowrap"
+                    >
+                        Get the free guide <ArrowRight className="w-4 h-4" />
+                    </Link>
+                </div>
+            </section>
+
+            {/* NEW: LATEST INSIGHTS (Articles) */}
+            <section className="py-24 container mx-auto px-6 border-b border-zinc-200">
+                <div className="flex items-center justify-between mb-16">
+                    <h2 className="text-4xl font-black text-zinc-900 uppercase tracking-tighter">Latest Insights</h2>
+                    <div className="hidden md:flex h-px bg-zinc-200 flex-1 ml-12 mr-8"></div>
+                    <Link href="/blog" className="text-sm font-bold uppercase tracking-widest hover:text-zinc-600 transition-colors flex items-center gap-2">
+                        View All <ArrowRight className="w-4 h-4" />
+                    </Link>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-12">
+                    {latestArticles.map((article) => (
+                        <Link href={`/blog/${article.slug}`} key={article.slug} className="group block space-y-4">
+                            <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
+                                <span>{article.date.split('T')[0]}</span>
+                                <span className="w-1 h-1 bg-zinc-300 rounded-full"></span>
+                                <span className="text-zinc-900">{article.tags[0]}</span>
+                            </div>
+                            <h3 className="text-2xl font-black text-zinc-900 leading-tight group-hover:underline decoration-2 underline-offset-4 decoration-zinc-900">
+                                {article.title}
+                            </h3>
+                            <p className="text-zinc-600 leading-relaxed text-sm line-clamp-3">
+                                {article.description}
+                            </p>
+                            <div className="pt-2 text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all">
+                                Read More <ArrowRight className="w-3 h-3" />
+                            </div>
+                        </Link>
+                    ))}
                 </div>
             </section>
 
@@ -110,38 +158,6 @@ export default function AuthorHome() {
                         <Link href="/course" className="text-red-400 hover:text-red-300 transition-colors">See the full course <ArrowRight className="inline w-3 h-3" /></Link>
                         <Link href="/for-parents" className="text-zinc-400 hover:text-white transition-colors">For parents of young athletes <ArrowRight className="inline w-3 h-3" /></Link>
                     </div>
-                </div>
-            </section>
-
-            {/* NEW: LATEST INSIGHTS (Articles) */}
-            <section className="py-24 container mx-auto px-6 border-b border-zinc-200">
-                <div className="flex items-center justify-between mb-16">
-                    <h2 className="text-4xl font-black text-zinc-900 uppercase tracking-tighter">Latest Insights</h2>
-                    <div className="hidden md:flex h-px bg-zinc-200 flex-1 ml-12 mr-8"></div>
-                    <Link href="/blog" className="text-sm font-bold uppercase tracking-widest hover:text-zinc-600 transition-colors flex items-center gap-2">
-                        View All <ArrowRight className="w-4 h-4" />
-                    </Link>
-                </div>
-
-                <div className="grid md:grid-cols-3 gap-12">
-                    {latestArticles.map((article) => (
-                        <Link href={`/blog/${article.slug}`} key={article.slug} className="group block space-y-4">
-                            <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
-                                <span>{article.date.split('T')[0]}</span>
-                                <span className="w-1 h-1 bg-zinc-300 rounded-full"></span>
-                                <span className="text-zinc-900">{article.tags[0]}</span>
-                            </div>
-                            <h3 className="text-2xl font-black text-zinc-900 leading-tight group-hover:underline decoration-2 underline-offset-4 decoration-zinc-900">
-                                {article.title}
-                            </h3>
-                            <p className="text-zinc-600 leading-relaxed text-sm line-clamp-3">
-                                {article.description}
-                            </p>
-                            <div className="pt-2 text-xs font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-3 transition-all">
-                                Read More <ArrowRight className="w-3 h-3" />
-                            </div>
-                        </Link>
-                    ))}
                 </div>
             </section>
 
@@ -199,25 +215,6 @@ export default function AuthorHome() {
                 </div>
             </section>
 
-            {/* FREE GUIDE: The Reset Between Points */}
-            <section className="py-20 bg-zinc-50 border-t border-zinc-200">
-                <div className="container mx-auto px-6 max-w-4xl md:flex md:items-center md:justify-between gap-12">
-                    <div className="mb-8 md:mb-0">
-                        <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-400 mb-3">Free guide for coaches, parents and athletes</p>
-                        <h2 className="text-3xl md:text-4xl font-black text-zinc-900 uppercase tracking-tighter mb-4">The Reset Between Points</h2>
-                        <p className="text-zinc-600 leading-relaxed max-w-xl">
-                            A free 11-page guide to the 15-second mental reset that stops one mistake from becoming three. With pages for coaches and parents, and a printable tracker.
-                        </p>
-                    </div>
-                    <Link
-                        href="/free-guide"
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm hover:bg-black transition-colors whitespace-nowrap"
-                    >
-                        Get the free guide <ArrowRight className="w-4 h-4" />
-                    </Link>
-                </div>
-            </section>
-
             {/* Free community. Kept below the hero and the course offer. */}
             <section className="py-16 bg-white border-t border-zinc-200">
                 <div className="container mx-auto px-6 max-w-4xl">
@@ -255,7 +252,10 @@ export default function AuthorHome() {
                                 &quot;My mission isn&apos;t just to help you win a game. It&apos;s to help you dominate the inner battles that define your life.&quot;
                             </p>
                             <p className="text-zinc-600 leading-relaxed text-lg">
-                                Giannis Notaras is a dedicated performance expert helping athletes, executives, and students overcome the mental hurdles that stand between them and their potential.
+                                Giannis Notaras is a dedicated performance expert helping athletes and students overcome the mental hurdles that stand between them and their potential.
+                            </p>
+                            <p className="text-zinc-600 leading-relaxed text-lg">
+                                {COURSE_PAGE_DRAFT.coach.lead}.
                             </p>
 
                             <div className="pt-6 flex gap-8">
@@ -266,19 +266,6 @@ export default function AuthorHome() {
                     </div>
                 </div>
             </section>
-
-            <footer className="bg-zinc-950 text-zinc-500 py-16 text-center text-sm border-t border-zinc-900">
-                <div className="mb-6 flex flex-wrap justify-center gap-6 font-bold uppercase tracking-widest text-xs">
-                    <Link href="/books" className="hover:text-white transition-colors">Books</Link>
-                    <Link href="/course" className="hover:text-white transition-colors">Course</Link>
-                    <Link href="/blog" className="hover:text-white transition-colors">Articles</Link>
-                    <Link href="/free-guide" className="hover:text-white transition-colors">Free Guide</Link>
-                    <NewsletterWrapper formLocation="homepage_footer" className="hover:text-white transition-colors">Free guide</NewsletterWrapper>
-                    <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-                    <Link href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</Link>
-                </div>
-                &copy; 2026 Giannis Notaras. Build The Mindset.
-            </footer>
 
         </main>
     );
