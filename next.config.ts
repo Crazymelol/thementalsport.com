@@ -11,16 +11,19 @@ const coverImagePattern = {
 const aboutImagePattern = {
   pathname: "/about/**",
 };
+const guideImagePattern = {
+  pathname: "/guides/**",
+};
 
 const nextConfig: NextConfig = {
   ...(isStaticExport
     ? {
         output: "export",
         trailingSlash: true,
-        images: { unoptimized: true, localPatterns: [coverImagePattern, aboutImagePattern] },
+        images: { unoptimized: true, localPatterns: [coverImagePattern, aboutImagePattern, guideImagePattern] },
       }
     : {
-        images: { localPatterns: [coverImagePattern, aboutImagePattern] },
+        images: { localPatterns: [coverImagePattern, aboutImagePattern, guideImagePattern] },
         async redirects() {
           // Old URLs that 404 in Web Analytics. None of these are app routes.
           // /blueprint was never a page in this repo (checked full git history),

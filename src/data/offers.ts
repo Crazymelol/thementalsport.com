@@ -11,7 +11,7 @@ export interface Offer {
 export const offers: Offer[] = [
     {
         id: 'personalised-plan',
-        title: 'Your Personalised Mental Performance Plan',
+        title: 'Personalised Mental Performance Plan',
         description: 'A written plan built around your sport, current challenge, and next performance target.',
         price: '$97',
         checkoutUrl: 'https://notarasio.gumroad.com/l/mzcxp',

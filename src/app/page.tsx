@@ -4,7 +4,7 @@ import { getAllArticles } from '@/lib/blog';
 import Link from 'next/link';
 import { ArrowRight, Star } from 'lucide-react';
 import Image from 'next/image';
-import Hero3DBook from '@/components/Hero3DBook';
+import HeroResetGuide from '@/components/HeroResetGuide';
 import { offers } from '@/data/offers';
 import CheckoutLink from '@/components/CheckoutLink';
 import SkoolCommunityCTA from '@/components/SkoolCommunityCTA';
@@ -63,9 +63,9 @@ export default function AuthorHome() {
                             </div>
                         </div>
 
-                        {/* RIGHT COLUMN: 3D FLOATING BOOK & VISUAL EFFECT */}
+                        {/* RIGHT COLUMN: FREE GUIDE COVER */}
                         <div className="lg:col-span-5 flex justify-center items-center">
-                            <Hero3DBook />
+                            <HeroResetGuide />
                         </div>
 
                     </div>

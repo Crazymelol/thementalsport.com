@@ -26,7 +26,7 @@ export default function ResetGuideEndBox() {
                         rel="noopener noreferrer"
                         className="underline hover:text-zinc-900"
                     >
-                        Ready to train it properly? See the {plan.price} {plan.title}
+                        Ready to train it properly? See the {plan.price} Personalised Mental Performance Plan
                     </a>
                 </p>
             )}
