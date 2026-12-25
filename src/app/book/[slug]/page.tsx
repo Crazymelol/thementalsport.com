@@ -156,31 +156,34 @@ export default async function BookPage({ params }: PageProps) {
             {/* 2. CUSTOMER REVIEWS */}
             <section className="py-24 bg-white">
                 <div className="container mx-auto px-6 max-w-6xl">
-                    <div className="text-center mb-16">
-                        <h2 className="text-4xl font-black text-zinc-900 mb-6 uppercase tracking-tighter">What Readers Are Saying</h2>
-                        <p className="text-zinc-500 text-lg font-bold uppercase tracking-widest">Real reviews from people who&apos;ve transformed their performance</p>
-                    </div>
-
-                    {/* Reviews Grid */}
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-                        {book.reviews.map((review, i) => (
-                            <div key={i} style={{ borderTopColor: book.palette.primary }} className="bg-zinc-50 p-8 border border-zinc-200 border-t-4 hover:border-zinc-900 transition-colors">
-                                <Quote className="w-10 h-10 text-zinc-200 mb-4" />
-                                <p className="text-zinc-800 italic mb-6 leading-relaxed font-medium">
-                                    &ldquo;{review.quote}&rdquo;
-                                </p>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-zinc-900 flex items-center justify-center text-sm font-bold text-white uppercase">
-                                        {review.author.charAt(0)}
-                                    </div>
-                                    <div className="text-sm">
-                                        <div className="font-bold text-zinc-900 uppercase tracking-wide">{review.author}</div>
-                                        <div className="text-zinc-500 text-xs uppercase tracking-widest">{review.role}</div>
-                                    </div>
-                                </div>
+                    {book.reviews.length > 0 && (
+                        <>
+                            <div className="text-center mb-16">
+                                <h2 className="text-4xl font-black text-zinc-900 mb-6 uppercase tracking-tighter">What Readers Are Saying</h2>
+                                <p className="text-zinc-500 text-lg font-bold uppercase tracking-widest">Real reviews from people who&apos;ve transformed their performance</p>
                             </div>
-                        ))}
-                    </div>
+
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                                {book.reviews.map((review, i) => (
+                                    <div key={i} style={{ borderTopColor: book.palette.primary }} className="bg-zinc-50 p-8 border border-zinc-200 border-t-4 hover:border-zinc-900 transition-colors">
+                                        <Quote className="w-10 h-10 text-zinc-200 mb-4" />
+                                        <p className="text-zinc-800 italic mb-6 leading-relaxed font-medium">
+                                            &ldquo;{review.quote}&rdquo;
+                                        </p>
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-10 h-10 bg-zinc-900 flex items-center justify-center text-sm font-bold text-white uppercase">
+                                                {review.author.charAt(0)}
+                                            </div>
+                                            <div className="text-sm">
+                                                <div className="font-bold text-zinc-900 uppercase tracking-wide">{review.author}</div>
+                                                <div className="text-zinc-500 text-xs uppercase tracking-widest">{review.role}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </>
+                    )}
 
                     {/* Key Features */}
                     <div className="bg-zinc-950 p-12 text-white">

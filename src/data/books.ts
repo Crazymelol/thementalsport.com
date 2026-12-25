@@ -39,13 +39,7 @@ export const books: Book[] = [
             "SOPs for gear check, nutrition, and warm-up",
             "Visualizing the win: A structured protocol"
         ],
-        reviews: [
-            {
-                quote: "I used to panic before every race. The protocols in this book gave me a system to trust. Now I just execute.",
-                author: "Beta Reader",
-                role: "Triathlete"
-            }
-        ],
+        reviews: [],
         palette: {
             primary: "#dc2626", // Red-600 (Intense)
             secondary: "#1c1917" // Stone-900
@@ -73,11 +67,6 @@ export const books: Book[] = [
                 quote: "A lifeline for anyone striving to excel. It isn't a quick fix; it's a lifelong toolkit.",
                 author: "Sarah M.",
                 role: "Competitive Athlete"
-            },
-            {
-                quote: "This book helped me break through the mental barriers that were holding me back. The practical exercises are game-changers!",
-                author: "Michael R.",
-                role: "Business Executive"
             },
             {
                 quote: "Finally, a book that addresses the mental game with real, actionable strategies. Highly recommend!",
@@ -138,18 +127,7 @@ export const books: Book[] = [
             "Master practical tools including positive affirmations and visualization",
             "Build a support network to sustain your growth"
         ],
-        reviews: [
-            {
-                quote: "The exercises in this workbook transformed my self-doubt into genuine confidence. Worth every penny!",
-                author: "Alex T.",
-                role: "Entrepreneur"
-            },
-            {
-                quote: "Practical, science-backed, and easy to follow. This workbook is a must-have for anyone struggling with confidence.",
-                author: "Rachel P.",
-                role: "Marketing Professional"
-            }
-        ],
+        reviews: [],
         palette: { primary: "#22c55e", secondary: "#1c1917" },
         price: "$17",
         category: "mindset"
@@ -175,11 +153,6 @@ export const books: Book[] = [
                 author: "David L.",
                 role: "Professional Athlete"
             },
-            {
-                quote: "The 'Give Your Best' philosophy changed how I approach challenges. Incredible insights!",
-                author: "Emma S.",
-                role: "Sales Director"
-            }
         ],
         palette: { primary: "#eab308", secondary: "#1c1917" },
         price: "$17",

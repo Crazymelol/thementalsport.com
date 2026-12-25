@@ -62,6 +62,7 @@ export default function LinksPage() {
                             </div>
                             <p className="font-black uppercase tracking-tight text-xl leading-tight mt-2">{plan.title}</p>
                             <p className="text-zinc-400 text-sm leading-relaxed mt-3">{plan.description}</p>
+                            <p className="text-zinc-500 text-xs leading-relaxed mt-2">Includes one free revision if the plan misses your main challenge.</p>
                         </TrackedLink>
                     )}
 

@@ -79,7 +79,7 @@ export default function ForParentsPage() {
                         </Link>
                         {plan && (
                             <CheckoutLink href={plan.checkoutUrl} productName={plan.title} price={plan.price} className="flex items-center justify-between border border-red-600 bg-red-50 p-5 hover:bg-red-100 transition-colors">
-                                <span><strong className="block font-black uppercase">Personalised written plan</strong><span className="text-sm text-zinc-600">A {plan.price} written plan for your athlete&apos;s current challenge. This is not a live session.</span></span>
+                                <span><strong className="block font-black uppercase">Personalised written plan</strong><span className="text-sm text-zinc-600">A {plan.price} written plan for your athlete&apos;s current challenge. This is not a live session. Includes one free revision if the plan misses your main challenge.</span></span>
                                 <ArrowRight className="w-4 h-4 shrink-0" />
                             </CheckoutLink>
                         )}

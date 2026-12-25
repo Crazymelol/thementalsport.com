@@ -95,7 +95,7 @@ export default function ResetGuideSignupForm({
                         >
                             the $97 Personalised Mental Performance Plan
                         </CheckoutLink>
-                        .
+                        . Includes one free revision if the plan misses your main challenge.
                     </p>
                 )}
                 <SkoolCommunityCTA location={skoolLocation(formLocation)} />

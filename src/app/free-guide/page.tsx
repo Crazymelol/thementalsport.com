@@ -143,6 +143,7 @@ export default function FreeGuidePage() {
                             <p className="text-zinc-600 leading-relaxed max-w-2xl mb-6 md:mb-0">
                                 If the reset helps and you want a written plan for your sport and current challenge, the next step is the{' '}
                                 <strong className="text-zinc-900">$97 Personalised Mental Performance Plan</strong>.
+                                {' '}Includes one free revision if the plan misses your main challenge.
                             </p>
                             <CheckoutLink
                                 href={plan.checkoutUrl}
