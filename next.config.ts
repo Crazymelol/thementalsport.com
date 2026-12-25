@@ -103,6 +103,12 @@ const nextConfig: NextConfig = {
               destination: "/free-guide",
               permanent: true,
             },
+            // Short URL for the free Reset Between Points guide.
+            {
+              source: "/reset",
+              destination: "/free-guide",
+              permanent: true,
+            },
             {
               source: "/resources/competition-protocol",
               destination: "/free-guide",
