@@ -28,19 +28,43 @@ export function trackSkoolJoin(location: SkoolCommunityLocation): void {
 
 // GA4 recommended event. `form_location` says which ConvertKit form converted.
 // Existing generate_lead / giveaway_entry calls stay where they are.
+type LinksClickParams = {
+    product: string;
+    linkUrl: string;
+    outbound: boolean;
+};
+
+function linksEventParams({ product, linkUrl, outbound }: LinksClickParams) {
+    return {
+        product,
+        link_location: 'links_page',
+        link_label: product,
+        link_url: linkUrl,
+        outbound,
+    };
+}
+
 // Click on the Instagram links page. Gumroad buttons use the checkout event.
 // Other links on that page use links_click so a free-guide tap is not a purchase.
-export function trackLinksCheckout(product: string): void {
+export function trackLinksCheckout(product: string, linkUrl = ''): void {
     try {
-        getGtag()?.('event', 'links_checkout_click', { product });
+        getGtag()?.('event', 'links_checkout_click', linksEventParams({
+            product,
+            linkUrl,
+            outbound: true,
+        }));
     } catch {
         // A failed analytics call must not block the Gumroad tab.
     }
 }
 
-export function trackLinksClick(product: string): void {
+export function trackLinksClick(product: string, linkUrl = '', outbound = false): void {
     try {
-        getGtag()?.('event', 'links_click', { product });
+        getGtag()?.('event', 'links_click', linksEventParams({
+            product,
+            linkUrl,
+            outbound,
+        }));
     } catch {
         // A failed analytics call must not block the link.
     }

@@ -1,10 +1,7 @@
 import Image from 'next/image';
-import { Instagram } from 'lucide-react';
-import { COURSE, COURSE_LESSON_COUNT } from '@/data/course';
+import { COURSE, COURSE_BONUS_NAME, COURSE_LESSON_COUNT } from '@/data/course';
 import { offers } from '@/data/offers';
 import TrackedLink from '@/components/TrackedLink';
-
-const SKOOL_COMMUNITY_URL = 'https://www.skool.com/the-mental-sport-fencing-8049';
 
 export const metadata = {
     title: 'Links | Giannis Notaras',
@@ -12,7 +9,6 @@ export const metadata = {
 };
 
 const plan = offers.find((offer) => offer.id === 'personalised-plan');
-const call = offers.find((offer) => offer.id === 'coaching-call');
 
 export default function LinksPage() {
     return (
@@ -77,82 +73,10 @@ export default function LinksPage() {
                         </div>
                         <p className="font-black uppercase tracking-tight text-xl leading-tight mt-2">{COURSE.name}</p>
                         <p className="text-red-100 text-sm leading-relaxed mt-3">
-                            Self-paced. {COURSE_LESSON_COUNT.short}. Lifetime access. ${COURSE.price}, paid once.
+                            Self-paced. {COURSE_LESSON_COUNT.short} plus one bonus, {COURSE_BONUS_NAME}. Lifetime access. ${COURSE.price}, paid once.
                         </p>
                     </TrackedLink>
                 </div>
-
-                <section className="space-y-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-[0.22em] text-zinc-500">Free one-page cheat sheets</h2>
-                    <div className="space-y-2 text-sm">
-                        <TrackedLink href="/tryouts" product="Tryout Day Checklist" className="block text-zinc-400 hover:text-white">
-                            Tryouts: stay calm and show your best
-                        </TrackedLink>
-                        <TrackedLink href="/pregame" product="5-Minute Pre-Game Routine" className="block text-zinc-400 hover:text-white">
-                            Pre-game: a calm, repeatable way to get ready
-                        </TrackedLink>
-                        <TrackedLink href="/parent" product="What to Say Before, During and After the Game" className="block text-zinc-400 hover:text-white">
-                            For parents: what to say before, during and after the game
-                        </TrackedLink>
-                        <TrackedLink href="/focus" product="3 Focus Resets" className="block text-zinc-400 hover:text-white">
-                            Focus: bring your attention back
-                        </TrackedLink>
-                    </div>
-                </section>
-
-                <section className="pt-2 space-y-4">
-                    <h2 className="text-[10px] font-black uppercase tracking-[0.22em] text-zinc-500">More</h2>
-                    <div className="space-y-4 text-sm">
-                        {call && (
-                            <TrackedLink
-                                href={call.checkoutUrl}
-                                product={call.title}
-                                checkout
-                                external
-                                className="block text-left text-zinc-300 hover:text-white"
-                            >
-                                <span className="font-bold">{call.title}</span>
-                                <span className="text-zinc-500"> · {call.price}</span>
-                                <span className="block text-xs text-zinc-500 mt-1 leading-relaxed">{call.description}</span>
-                            </TrackedLink>
-                        )}
-                        <TrackedLink
-                            href={SKOOL_COMMUNITY_URL}
-                            product="Skool fencing community"
-                            external
-                            className="block text-zinc-300 hover:text-white font-bold"
-                        >
-                            Join the free fencing community
-                        </TrackedLink>
-                        <TrackedLink href="/books" product="Books" className="block text-zinc-300 hover:text-white font-bold">
-                            Books
-                        </TrackedLink>
-                        <TrackedLink
-                            href="https://www.instagram.com/thementalsportpro/"
-                            product="Instagram @thementalsportpro"
-                            external
-                            className="flex items-center gap-2 text-zinc-500 hover:text-white text-xs font-bold uppercase tracking-widest"
-                        >
-                            <Instagram className="w-4 h-4" /> @thementalsportpro
-                        </TrackedLink>
-                        <TrackedLink
-                            href="https://www.instagram.com/giannisnotaras/"
-                            product="Instagram @giannisnotaras"
-                            external
-                            className="flex items-center gap-2 text-zinc-500 hover:text-white text-xs font-bold uppercase tracking-widest"
-                        >
-                            <Instagram className="w-4 h-4" /> @giannisnotaras
-                        </TrackedLink>
-                        <TrackedLink
-                            href="/"
-                            product="Homepage"
-                            className="block text-zinc-500 font-bold uppercase tracking-widest text-xs hover:text-white"
-                        >
-                            Visit thementalsport.com
-                        </TrackedLink>
-                    </div>
-                </section>
-
             </div>
         </main>
     );
