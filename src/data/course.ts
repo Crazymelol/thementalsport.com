@@ -23,7 +23,7 @@ export const COURSE_LESSON_COUNT = {
 // client logos, or credentials he has not confirmed.
 export const COURSE_PAGE_DRAFT = {
     coach: {
-        heading: 'Who is your coach',
+        heading: 'About your coach',
         lead: 'Coach of the Greek pre-Olympic sabre squad for LA 2028, and coach at A.O. Apollon Vrilission',
         support:
             'He founded The Mental Sport and has written a series of books on the mental side of competition.',

@@ -58,7 +58,7 @@ Here's a step-by-step script to follow when talking to the coach:
 5. Discuss ways to support development: Talk about how you can support your child's development at home, and ask for the coach's recommendations.
 6. Establish communication: Discuss how you can communicate effectively throughout the season, and establish a plan for regular updates.
 
-For more information on how to support your child's athletic development, you can refer to [nurturing-self-worth](https://example.com/nurturing-self-worth) by Giannis Notaras. 
+For more information on how to support your child's athletic development, you can refer to [Nurturing Self-Worth](/book/nurturing-self-worth) by Giannis Notaras. 
 
 ### Sideline Behavior
 It's also important to consider your [sideline behavior](/blog/sideline-behavior-sports-parents) and how it can impact your child's experience. Make sure you're modeling positive behavior and supporting the coach's authority.

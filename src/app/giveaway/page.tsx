@@ -433,9 +433,6 @@ export default function GiveawayPage() {
             </section>
 
             {/* FOOTER */}
-            <footer className="py-10 text-center text-xs text-zinc-600">
-                <p>© 2026 The Mental Sport. All rights reserved. • <Link href="/privacy" className="hover:underline">Privacy Policy</Link> • <Link href="/terms" className="hover:underline">Terms</Link></p>
-            </footer>
         </main>
     );
 }

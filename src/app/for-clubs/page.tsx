@@ -64,10 +64,10 @@ const PROGRAM_PHASES = [
     },
 ];
 
-const PROOF_POINTS = [
-    { stat: '34%', label: 'Fewer tournament performance collapses in clubs with structured mental conditioning programs' },
-    { stat: '23–40%', label: 'Improvement in competition performance metrics after 6-month implementation' },
-    { stat: '3', label: 'New club partnerships per quarter — limited intentionally to maintain quality' },
+const CLUB_FOCUS = [
+    { title: 'A shared reset', label: 'Athletes get one simple way to recover after a mistake, so one error is less likely to become three.' },
+    { title: 'Pressure in training', label: 'Sessions include the mental demands of competition, not only the technical ones.' },
+    { title: 'A system that stays', label: 'Coaches learn the routines so the work continues after the program ends.' },
 ];
 
 export default function ForClubsPage() {
@@ -98,13 +98,13 @@ export default function ForClubsPage() {
                 </div>
             </section>
 
-            {/* Proof Points */}
+            {/* Club focus */}
             <section className="py-16 px-6 bg-zinc-100">
                 <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {PROOF_POINTS.map((p) => (
-                        <div key={p.stat} className="text-center">
-                            <div className="text-5xl font-black text-zinc-950 mb-3">{p.stat}</div>
-                            <p className="text-sm text-zinc-600 leading-relaxed">{p.label}</p>
+                    {CLUB_FOCUS.map((item) => (
+                        <div key={item.title} className="text-center">
+                            <div className="text-2xl font-black text-zinc-950 mb-3 uppercase tracking-tight">{item.title}</div>
+                            <p className="text-sm text-zinc-600 leading-relaxed">{item.label}</p>
                         </div>
                     ))}
                 </div>
@@ -183,7 +183,7 @@ export default function ForClubsPage() {
             <section className="py-24 px-6 bg-zinc-950 text-white text-center">
                 <div className="max-w-2xl mx-auto">
                     <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-6">
-                        3 Spots Available This Quarter
+                        Club coaching
                     </p>
                     <h2 className="text-4xl md:text-5xl font-black uppercase mb-6">
                         START WITH A FREE DIAGNOSTIC
@@ -199,8 +199,8 @@ export default function ForClubsPage() {
                     </a>
                     <p className="text-zinc-600 text-sm">
                         Or follow{' '}
-                        <a href="https://instagram.com/mentalsportpro" className="text-zinc-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
-                            @mentalsportpro
+                        <a href="https://www.instagram.com/thementalsportpro/" className="text-zinc-400 hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
+                            @thementalsportpro
                         </a>
                         {' '}on Instagram for weekly frameworks.
                     </p>

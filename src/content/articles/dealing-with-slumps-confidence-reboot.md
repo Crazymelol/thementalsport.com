@@ -72,7 +72,7 @@ After the 72‑hour burst, maintain the external cue for at least another week. 
 A slump often masks self‑doubt. The **Confidence‑Building Workbook** by Giannis Notaras offers quick mental scripts that complement the reboot. Pair a short confidence exercise with each day’s focus cue for a stronger mental reset.  
 
 ## Related resources  
-If you’re battling the yips as well, check out the article on [overcoming the yips in sports](/blog/overcoming-the-yips-in-sports) for additional mental tools. Want deeper guidance? Enroll in the [performance course](/course) that expands on the 72‑hour reboot with video breakdowns.  
+If you’re battling the yips as well, check out the article on [how to beat the yips in golf](/blog/how-to-beat-the-yips-in-golf) for additional mental tools. Want deeper guidance? Enroll in the [performance course](/course) that expands on the 72‑hour reboot with video breakdowns.  
 
 ---  
 

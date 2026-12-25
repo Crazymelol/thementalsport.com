@@ -18,6 +18,7 @@ const parentArticles = [
 
 export default function ForParentsPage() {
     const plan = offers.find((offer) => offer.id === 'personalised-plan');
+    const call = offers.find((offer) => offer.id === 'coaching-call');
     return (
         <main className="min-h-screen bg-white text-zinc-900">
             <section className="bg-zinc-950 text-white py-24 px-6">
@@ -65,7 +66,7 @@ export default function ForParentsPage() {
                     <div>
                         <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-400 mb-4">A practical starting point</p>
                         <h2 className="text-3xl md:text-4xl font-black uppercase leading-tight mb-6">Choose the right next step.</h2>
-                        <p className="text-zinc-600 leading-relaxed">Start with free guidance, choose a focused parent resource, or bring one specific situation to a one-to-one session.</p>
+                        <p className="text-zinc-600 leading-relaxed">Start with free guidance, choose a focused parent resource, get a personalised written plan, or bring one specific situation to a one-to-one coaching call.</p>
                     </div>
                     <div className="space-y-4">
                         <Link href="/book/nurturing-self-worth" className="flex items-center justify-between border border-zinc-200 p-5 hover:border-zinc-900 transition-colors">
@@ -78,7 +79,13 @@ export default function ForParentsPage() {
                         </Link>
                         {plan && (
                             <CheckoutLink href={plan.checkoutUrl} productName={plan.title} price={plan.price} className="flex items-center justify-between border border-red-600 bg-red-50 p-5 hover:bg-red-100 transition-colors">
-                                <span><strong className="block font-black uppercase">Personalised Performance Plan</strong><span className="text-sm text-zinc-600">A focused {plan.price} plan for your athlete&apos;s current challenge.</span></span>
+                                <span><strong className="block font-black uppercase">Personalised written plan</strong><span className="text-sm text-zinc-600">A {plan.price} written plan for your athlete&apos;s current challenge. This is not a live session.</span></span>
+                                <ArrowRight className="w-4 h-4 shrink-0" />
+                            </CheckoutLink>
+                        )}
+                        {call && (
+                            <CheckoutLink href={call.checkoutUrl} productName={call.title} price={call.price} className="flex items-center justify-between border border-zinc-900 p-5 hover:bg-zinc-50 transition-colors">
+                                <span><strong className="block font-black uppercase">1-on-1 coaching call</strong><span className="text-sm text-zinc-600">A {call.price} live session for one specific situation.</span></span>
                                 <ArrowRight className="w-4 h-4 shrink-0" />
                             </CheckoutLink>
                         )}

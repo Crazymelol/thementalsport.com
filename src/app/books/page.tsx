@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Books',
-    description: 'Mental performance books for athletes, executives, and parents by Giannis Notaras. Build mental toughness, confidence, and peak performance.',
+    description: 'Mental performance books for athletes and parents by Giannis Notaras. Build mental toughness, confidence, and peak performance.',
     keywords: ['mental performance books', 'sports psychology books', 'mental toughness', 'athlete mindset', 'Giannis Notaras books'],
 };
 
@@ -73,7 +73,7 @@ export default function BooksPage() {
                         The Full Library
                     </h1>
                     <p className="text-zinc-400 text-lg font-medium max-w-xl mx-auto">
-                        Practical mental performance guides for athletes, executives, parents, and anyone who wants to win the inner game.
+                        Practical mental performance guides for athletes and parents who want to win the inner game.
                     </p>
                 </div>
             </section>

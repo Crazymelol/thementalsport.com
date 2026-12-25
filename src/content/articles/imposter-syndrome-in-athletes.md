@@ -56,7 +56,7 @@ Here's a step-by-step protocol for creating an evidence log and reframing your t
 2. **Identify negative self-talk**: Pay attention to your inner dialogue, and notice when you're engaging in negative self-talk. Challenge these thoughts by reframing them in a more positive light.
 3. **Practice reframing**: Use the [reframe drill](/blog/positive-self-talk-scripts-athletes) to reframe your negative thoughts and develop a more confident mindset.
 
-For more information on building confidence, check out the [ Confidence-Building Workbook](https://www.amazon.com/Confidence-Building-Workbook-Giannis-Notaras/dp/1736854914) by Giannis Notaras. You can also learn more about [building confidence in young athletes](/blog/build-confidence-in-young-athletes) and take our [course](/course) to develop a more positive mindset.
+For more information on building confidence, check out the [Confidence-Building Workbook](/book/confidence-building) by Giannis Notaras. You can also learn more about [building confidence in young athletes](/blog/build-confidence-in-young-athletes) and take our [course](/course) to develop a more positive mindset.
 
 ## Overcoming Imposter Syndrome
 Overcoming imposter syndrome takes time and practice, but it is possible. By keeping an evidence log, reframing your negative self-talk, and separating your feelings from facts, you can develop a more confident mindset and internalize your wins. Remember, your success is not just due to luck, but rather the result of your hard work and dedication.

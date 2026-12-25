@@ -155,14 +155,6 @@ export default function AccessClient() {
                 </div>
             </section>
 
-            <footer className="border-t border-zinc-900 py-8 text-center text-zinc-600 text-xs uppercase tracking-widest">
-                Questions?{' '}
-                <a href="mailto:notarasioannis@gmail.com" className="text-zinc-400 hover:text-white transition-colors">
-                    notarasioannis@gmail.com
-                </a>
-                <span className="mx-4">·</span>
-                © 2026 Giannis Notaras
-            </footer>
         </main>
     );
 }

@@ -88,7 +88,7 @@ Repeat this protocol twice a week. Over weeks, you’ll notice a shift: the nerv
 4. **Schedule “ugly win” sessions** – Follow the protocol above. Consistency builds tolerance faster than occasional attempts.
 5. **Review performance with a constructive lens** – Instead of cataloguing errors, highlight what worked, even if it looked sloppy. This reinforces learning.
 
-If a bad performance still haunts you, the article on [how to bounce back from bad performance](/blog/how-to-bounce-back-from-bad-performance) offers a quick reset checklist. For deeper work, consider enrolling in the [Performance Mindset Course](/course) that blends mental skills with on‑field drills.
+If a bad performance still haunts you, the article on [how to bounce back after a bad game](/blog/how-to-bounce-back-after-a-bad-game) offers a quick reset checklist. For deeper work, consider enrolling in the [Performance Mindset Course](/course) that blends mental skills with on‑field drills.
 
 ## Resources to reinforce the shift
 

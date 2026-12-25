@@ -66,7 +66,7 @@ Here is a numbered checklist to help you prepare for the night before a competit
 7. Get ready for bed at a reasonable hour
 8. Try to relax and let go of any worries or stress
 
-For more information on how to prepare for competition, check out [the-competition-protocol](https://example.com/the-competition-protocol) by Giannis Notaras. You can also learn more about how [elite athletes approach sleep and competition](/blog/elite-athlete-sleep-competition).
+For more information on how to prepare for competition, check out [The Competition Protocol](/book/the-competition-protocol) by Giannis Notaras. You can also learn more about how [elite athletes approach sleep and competition](/blog/elite-athlete-sleep-competition).
 
 ## Taper the Mind
 Tapering your mind is just as important as tapering your body. You need to give yourself time to rest and recover, both physically and mentally. This means avoiding intense mental activities, and focusing on relaxation and calmness.

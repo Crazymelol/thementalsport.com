@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Lock, Award } from 'lucide-react';
 import { Metadata } from 'next';
 import CheckoutLink from '@/components/CheckoutLink';
@@ -234,10 +233,6 @@ export default function CoursePage() {
                 </div>
             </section>
 
-            <footer className="bg-zinc-950 text-zinc-500 py-12 text-center text-sm border-t border-zinc-900">
-                <Link href="/" className="hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">← Back to The Mental Sport</Link>
-                <p className="mt-6">&copy; 2026 Giannis Notaras. Build The Mindset.</p>
-            </footer>
         </main>
     );
 }

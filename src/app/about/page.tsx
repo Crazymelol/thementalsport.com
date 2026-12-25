@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, BookOpen, Users, Award, Target } from 'lucide-react';
+import { getAllArticles } from '@/lib/blog';
+import { COURSE_PAGE_DRAFT } from '@/data/course';
 
 export const metadata: Metadata = {
     title: 'About | Mental Performance Expert & Author',
@@ -25,14 +27,14 @@ const books = [
     { title: 'ADHD Athletes Edge', desc: 'For the athlete whose brain will not switch off' },
 ];
 
-const stats = [
-    { label: 'Books Published', value: '8' },
-    { label: 'Articles Written', value: '130+' },
-    { label: 'Sports Covered', value: '10+' },
-    { label: 'Years Researching', value: '7+' },
-];
-
 export default function AboutPage() {
+    const articleCount = getAllArticles().length;
+    const stats = [
+        { label: 'Books Published', value: '8' },
+        { label: 'Articles Written', value: String(articleCount) },
+        { label: 'Sports Covered', value: '10+' },
+        { label: 'Years Researching', value: '7+' },
+    ];
     const structuredData = {
         '@context': 'https://schema.org',
         '@type': 'Person',
@@ -61,6 +63,7 @@ export default function AboutPage() {
                             Fencing coach and mental performance author. I write about the
                             part of sport that decides results and almost nobody trains:
                             what happens between your ears when it counts.
+                            {' '}{COURSE_PAGE_DRAFT.coach.lead}.
                         </p>
                     </div>
                     <div className="relative aspect-[4/5] w-full">

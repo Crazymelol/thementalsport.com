@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Video } from 'lucide-react';
 import ResetGuideSignupForm from '@/components/ResetGuideSignupForm';
 import { COURSE_LESSON_COUNT } from '@/data/course';
+import { getAllArticles } from '@/lib/blog';
 
 export const metadata: Metadata = {
     title: 'Start Here | The Mental Sport — Mental Performance for Athletes',
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function StartHerePage() {
+    const articleCount = getAllArticles().length;
     return (
         <main className="min-h-screen bg-white text-zinc-900 selection:bg-zinc-900 selection:text-white">
 
@@ -144,7 +146,7 @@ export default function StartHerePage() {
                                 ))}
                             </div>
                             <Link href="/blog" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest hover:underline mt-4">
-                                All 63 Articles <ArrowRight className="w-3 h-3" />
+                                All {articleCount} Articles <ArrowRight className="w-3 h-3" />
                             </Link>
                         </div>
                     </div>

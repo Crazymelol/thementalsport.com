@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ResetGuideSignupForm from '@/components/ResetGuideSignupForm';
+import CheckoutLink from '@/components/CheckoutLink';
+import { offers } from '@/data/offers';
 
 export const metadata: Metadata = {
     title: 'The Reset Between Points: Free Guide',
@@ -47,6 +49,7 @@ const AUDIENCES = [
 ];
 
 export default function FreeGuidePage() {
+    const plan = offers.find((offer) => offer.id === 'personalised-plan');
     return (
         <main className="min-h-screen bg-white text-zinc-900">
             {/* Hero + signup */}
@@ -132,19 +135,37 @@ export default function FreeGuidePage() {
                 </div>
             </section>
 
-            {/* Soft lead to the course */}
+            {/* Next step: $97 plan, then the course */}
             <section className="py-16 px-6 bg-zinc-50 border-t border-zinc-200">
-                <div className="max-w-4xl mx-auto md:flex md:items-center md:justify-between gap-8">
-                    <p className="text-zinc-600 leading-relaxed max-w-2xl mb-6 md:mb-0">
-                        The reset is one small piece of a bigger picture. If you find it useful, my course,{' '}
-                        <strong className="text-zinc-900">The Mental Performance Protocol</strong>, brings the full system together.
-                    </p>
-                    <Link
-                        href="/course"
-                        className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest hover:text-zinc-600 transition-colors whitespace-nowrap"
-                    >
-                        About the course <ArrowRight className="w-4 h-4" />
-                    </Link>
+                <div className="max-w-4xl mx-auto space-y-8">
+                    {plan && (
+                        <div className="md:flex md:items-center md:justify-between gap-8">
+                            <p className="text-zinc-600 leading-relaxed max-w-2xl mb-6 md:mb-0">
+                                If the reset helps and you want a written plan for your sport and current challenge, the next step is the{' '}
+                                <strong className="text-zinc-900">$97 Personalised Mental Performance Plan</strong>.
+                            </p>
+                            <CheckoutLink
+                                href={plan.checkoutUrl}
+                                productName={plan.title}
+                                price={plan.price}
+                                className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest hover:text-zinc-600 transition-colors whitespace-nowrap"
+                            >
+                                Get the $97 plan <ArrowRight className="w-4 h-4" />
+                            </CheckoutLink>
+                        </div>
+                    )}
+                    <div className="md:flex md:items-center md:justify-between gap-8 pt-4 border-t border-zinc-200">
+                        <p className="text-zinc-600 leading-relaxed max-w-2xl mb-6 md:mb-0">
+                            If you want the full system after that, my course,{' '}
+                            <strong className="text-zinc-900">The Mental Performance Protocol</strong>, brings the eight modules together.
+                        </p>
+                        <Link
+                            href="/course"
+                            className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest hover:text-zinc-600 transition-colors whitespace-nowrap"
+                        >
+                            About the course <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    </div>
                 </div>
             </section>
         </main>

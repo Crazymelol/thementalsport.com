@@ -6,9 +6,12 @@ import { AlertCircle, CheckCircle2, Download } from 'lucide-react';
 import { subscribeEmail } from '@/lib/subscribe';
 import { KIT_FORM_RESET_GUIDE_ID, KIT_TAGS, RESET_GUIDE_PDF_PATH } from '@/lib/kit';
 import SkoolCommunityCTA from '@/components/SkoolCommunityCTA';
+import CheckoutLink from '@/components/CheckoutLink';
+import { offers } from '@/data/offers';
 import type { SkoolCommunityLocation } from '@/lib/analytics';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PERSONALISED_PLAN = offers.find((offer) => offer.id === 'personalised-plan');
 
 function skoolLocation(formLocation: string): SkoolCommunityLocation {
     return formLocation === 'links_reset_guide' ? 'links' : 'free_guide';
@@ -81,6 +84,20 @@ export default function ResetGuideSignupForm({
                 <p className="text-xs text-zinc-500">
                     If you also get a confirmation email, that is from my email provider. Your download is already here.
                 </p>
+                {PERSONALISED_PLAN && (
+                    <p className="text-sm text-zinc-600 leading-relaxed">
+                        Next step, if you want a written plan for your sport:{' '}
+                        <CheckoutLink
+                            href={PERSONALISED_PLAN.checkoutUrl}
+                            productName={PERSONALISED_PLAN.title}
+                            price={PERSONALISED_PLAN.price}
+                            className="underline hover:text-zinc-900"
+                        >
+                            the $97 Personalised Mental Performance Plan
+                        </CheckoutLink>
+                        .
+                    </p>
+                )}
                 <SkoolCommunityCTA location={skoolLocation(formLocation)} />
             </div>
         );

@@ -152,9 +152,6 @@ export default function LinksPage() {
                     </div>
                 </section>
 
-                <footer className="text-zinc-700 text-[10px] uppercase tracking-widest pt-2 text-center">
-                    © 2026 The Mental Sport
-                </footer>
             </div>
         </main>
     );
