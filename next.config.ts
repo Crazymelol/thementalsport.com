@@ -139,6 +139,19 @@ const nextConfig: NextConfig = {
             ...toBook,
             ...bareBook,
             ...toCourse,
+            // Catch leftover path junk after the live pages. `:path+` needs at
+            // least one extra segment, so bare /free-guide and /books stay 200.
+            // statusCode 301 is explicit: Next's permanent:true would send 308.
+            {
+              source: "/free-guide/:path+",
+              destination: "/free-guide",
+              statusCode: 301,
+            },
+            {
+              source: "/books/:path+",
+              destination: "/books",
+              statusCode: 301,
+            },
           ];
         },
       }),

@@ -22,8 +22,8 @@ export default function TrackedLink({
     children,
 }: TrackedLinkProps) {
     function onClick() {
-        if (checkout) trackLinksCheckout(product);
-        else trackLinksClick(product);
+        if (checkout) trackLinksCheckout(product, href);
+        else trackLinksClick(product, href, external);
     }
 
     if (external) {
