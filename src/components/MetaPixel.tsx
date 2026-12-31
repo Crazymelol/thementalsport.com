@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { COOKIE_CONSENT_EVENT, getMetaPixelId, hasAdvertisingConsent } from '@/lib/consent';
-import { loadMetaPixel } from '@/lib/metaPixel';
+import { loadMetaPixel, stopMetaPixel } from '@/lib/metaPixel';
 
 export default function MetaPixel() {
     const pathname = usePathname();
@@ -14,6 +14,7 @@ export default function MetaPixel() {
 
         function syncPixel() {
             if (hasAdvertisingConsent()) loadMetaPixel(pixelId);
+            else stopMetaPixel();
         }
 
         syncPixel();

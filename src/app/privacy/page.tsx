@@ -67,7 +67,7 @@ export default function PrivacyPage() {
 
                     <div>
                         <h2 className="text-2xl font-black text-zinc-900 uppercase tracking-tight mb-4">Cookies</h2>
-                        <p>This site uses essential cookies and Google Analytics. With your consent, it also uses the Meta Pixel to measure whether our Instagram and Facebook ads lead to visits and purchases. That shares data such as pages viewed and checkout clicks with Meta Platforms. You can decline or change your choice anytime by clearing site data or using the cookie banner. Purchases on Gumroad are covered by Gumroad&apos;s own privacy policy and may use the same pixel.</p>
+                        <p>This site uses essential cookies and Google Analytics. With your consent, it also uses the Meta Pixel to measure whether our Instagram and Facebook ads lead to visits and purchases. That shares data such as pages viewed and checkout clicks with Meta Platforms. You can decline or change your choice anytime by clearing site data or using the Cookie settings link in the footer. Purchases on Gumroad are covered by Gumroad&apos;s own privacy policy and may use the same pixel.</p>
                     </div>
 
                     <div>
