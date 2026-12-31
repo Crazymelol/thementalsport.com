@@ -1,5 +1,6 @@
 export const COOKIE_CONSENT_KEY = 'tms_cookie_consent';
 export const COOKIE_CONSENT_EVENT = 'tms-cookie-consent';
+export const COOKIE_SETTINGS_EVENT = 'tms-cookie-settings';
 
 export type CookieConsent = 'accepted' | 'declined';
 
@@ -29,4 +30,9 @@ export function writeCookieConsent(value: CookieConsent): void {
 
 export function hasAdvertisingConsent(): boolean {
     return Boolean(getMetaPixelId()) && readCookieConsent() === 'accepted';
+}
+
+export function reopenCookieSettings(): void {
+    if (typeof window === 'undefined' || !getMetaPixelId()) return;
+    window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT));
 }

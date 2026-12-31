@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getMetaPixelId, readCookieConsent, writeCookieConsent } from '@/lib/consent';
+import { COOKIE_SETTINGS_EVENT, getMetaPixelId, readCookieConsent, writeCookieConsent } from '@/lib/consent';
 
 export default function CookieConsentBanner() {
     const pixelId = getMetaPixelId();
@@ -10,6 +10,13 @@ export default function CookieConsentBanner() {
     useEffect(() => {
         if (!pixelId) return;
         setVisible(readCookieConsent() === null);
+
+        function reopen() {
+            setVisible(true);
+        }
+
+        window.addEventListener(COOKIE_SETTINGS_EVENT, reopen);
+        return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen);
     }, [pixelId]);
 
     if (!pixelId || !visible) return null;

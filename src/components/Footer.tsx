@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsLink from '@/components/CookieSettingsLink';
 
 const SKOOL_COMMUNITY_URL = 'https://www.skool.com/the-mental-sport-fencing-8049';
 
@@ -37,6 +38,7 @@ export default function Footer() {
                 <Link href="/sitemap.xml" className="hover:text-white transition-colors">
                     Sitemap
                 </Link>
+                <CookieSettingsLink />
             </div>
             &copy; 2026 Giannis Notaras. Build The Mindset.
         </footer>
