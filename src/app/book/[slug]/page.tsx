@@ -6,6 +6,7 @@ import { Star, ArrowRight, ShoppingCart, CheckCircle2, Quote } from 'lucide-reac
 import Image from 'next/image';
 import NewsletterInline from '@/components/NewsletterInline';
 import CheckoutLink from '@/components/CheckoutLink';
+import CompetitionProtocolUpsell from '@/components/CompetitionProtocolUpsell';
 
 /* 
  * This is a Server Component. 
@@ -132,6 +133,7 @@ export default async function BookPage({ params }: PageProps) {
                                 Also on Amazon <ArrowRight className="w-4 h-4" />
                             </a>
                         </div>
+                        {book.id === 'the-competition-protocol' && <CompetitionProtocolUpsell />}
                     </div>
 
                     {/* Right: Book Cover Image */}
