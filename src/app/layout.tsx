@@ -5,6 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import StickyBar from "@/components/StickyBar";
+import CookieConsentBanner from "@/components/CookieConsentBanner";
+import MetaPixel from "@/components/MetaPixel";
+import UtmCapture from "@/components/UtmCapture";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -78,6 +81,9 @@ export default function RootLayout({
         <Footer />
         <ExitIntentPopup />
         <StickyBar />
+        <UtmCapture />
+        <MetaPixel />
+        <CookieConsentBanner />
         <Analytics />
       </body>
       <GoogleAnalytics gaId="G-1BMW0D4K52" />

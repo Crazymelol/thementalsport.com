@@ -1,7 +1,9 @@
 'use client';
 
-import type { ComponentProps, MouseEvent } from 'react';
+import { useEffect, useState, type ComponentProps, type MouseEvent } from 'react';
 import { trackBeginCheckout } from '@/lib/analytics';
+import { trackMetaInitiateCheckout } from '@/lib/metaPixel';
+import { withStoredUtms } from '@/lib/utm';
 
 type CheckoutLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
     href: string;
@@ -19,15 +21,27 @@ export default function CheckoutLink({
     children,
     ...rest
 }: CheckoutLinkProps) {
+    const [checkoutHref, setCheckoutHref] = useState(href);
+
+    useEffect(() => {
+        setCheckoutHref(withStoredUtms(href));
+    }, [href]);
+
     function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+        const nextHref = withStoredUtms(href);
+        if (nextHref !== checkoutHref) {
+            event.currentTarget.href = nextHref;
+            setCheckoutHref(nextHref);
+        }
         trackBeginCheckout(productName, price);
+        trackMetaInitiateCheckout(productName, price);
         onClick?.(event);
     }
 
     return (
         <a
             {...rest}
-            href={href}
+            href={checkoutHref}
             target={target ?? '_blank'}
             rel={rel ?? 'noopener noreferrer'}
             onClick={handleClick}

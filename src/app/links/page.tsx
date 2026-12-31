@@ -48,6 +48,7 @@ export default function LinksPage() {
                         <TrackedLink
                             href={plan.checkoutUrl}
                             product={plan.title}
+                            price={plan.price}
                             checkout
                             external
                             className="block w-full border border-zinc-700 bg-zinc-900 p-5 text-left"

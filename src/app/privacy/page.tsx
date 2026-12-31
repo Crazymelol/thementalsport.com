@@ -14,7 +14,7 @@ export default function PrivacyPage() {
                 <div className="container mx-auto px-6 max-w-3xl">
                     <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-4">Legal</p>
                     <h1 className="text-5xl lg:text-6xl font-black uppercase tracking-tighter">Privacy Policy</h1>
-                    <p className="text-zinc-400 mt-4">Last updated: December 25, 2026</p>
+                    <p className="text-zinc-400 mt-4">Last updated: December 31, 2026</p>
                 </div>
             </section>
 
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
 
                     <div>
                         <h2 className="text-2xl font-black text-zinc-900 uppercase tracking-tight mb-4">Cookies</h2>
-                        <p>We use minimal cookies for essential site functionality and anonymous analytics. We do not use cookies for advertising or tracking across other sites.</p>
+                        <p>This site uses essential cookies and Google Analytics. With your consent, it also uses the Meta Pixel to measure whether our Instagram and Facebook ads lead to visits and purchases. That shares data such as pages viewed and checkout clicks with Meta Platforms. You can decline or change your choice anytime by clearing site data or using the cookie banner. Purchases on Gumroad are covered by Gumroad&apos;s own privacy policy and may use the same pixel.</p>
                     </div>
 
                     <div>
