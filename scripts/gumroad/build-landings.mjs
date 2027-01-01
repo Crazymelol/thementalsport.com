@@ -20,7 +20,7 @@ const PRODUCTS = [
         hook: 'The 7 days before your event decide the result. This is the hour-by-hour system that makes winning automatic.',
         forYou: ['You feel calm in practice but tighten up when it counts', 'You want a repeatable pre-event routine, not vague hype', 'You are done leaving your best performance in the warm-up'],
         inside: ['The T-Minus 7 Day countdown checklist', "How to build an 'Anchor' that triggers flow instantly", 'SOPs for gear, nutrition, and warm-up', 'A structured protocol for visualizing the win'],
-        reviews: [{ q: 'I used to panic before every race. Now I just execute the protocol and trust it.', a: 'Beta Reader', r: 'Triathlete' }],
+        reviews: [],
     },
     {
         slug: 'albwf', title: 'Overcoming Mental Blocks', accent: '#d97706', price: '$17',
@@ -28,7 +28,7 @@ const PRODUCTS = [
         hook: 'Silence the inner critic, dismantle the barriers holding you back, and unlock the version of you that performs under pressure.',
         forYou: ['A voice in your head talks you out of big moments', 'Performance anxiety keeps costing you results', 'You want proven tools, not motivational slogans'],
         inside: ['Identify and dismantle the blocks holding you back', 'Tame performance anxiety with proven techniques', 'Build unshakable mental resilience', 'A personalized plan for consistent peak performance'],
-        reviews: [{ q: "A lifeline for anyone striving to excel. Not a quick fix, a lifelong toolkit.", a: 'Sarah M.', r: 'Competitive Athlete' }, { q: 'The practical exercises are game-changers. I broke through barriers that held me back for years.', a: 'Michael R.', r: 'Executive' }],
+        reviews: [],
     },
     {
         slug: 'lazrca', title: 'Unbreakable', accent: '#0ea5e9', price: '$12',
@@ -36,7 +36,7 @@ const PRODUCTS = [
         hook: 'Climb Mental Toughness Mountain with Leo and Maya. A playful journey that teaches kids 6-9 how to stay strong on the inside.',
         forYou: ['Your child crumbles after a mistake or a loss', 'You want to teach resilience without a lecture', 'You are raising a kid who gives up when it gets hard'],
         inside: ['Turn worried thoughts into helpful ones', 'Stay calm using balloon breaths', 'Learn from mistakes and keep going', "Use 'yet' to build a growth mindset"],
-        reviews: [{ q: 'My 7-year-old loves Leo and Maya. It taught her how to handle disappointment in sports.', a: 'Parent Review', r: 'Verified Purchase' }, { q: 'The balloon breathing technique works wonders. Perfect for teaching kids resilience.', a: 'Teacher Review', r: 'Elementary Teacher' }],
+        reviews: [],
     },
     {
         slug: 'bknbwi', title: 'Confidence-Building Workbook', accent: '#22c55e', price: '$17',
@@ -44,7 +44,7 @@ const PRODUCTS = [
         hook: 'A hands-on, exercise-driven guide to dismantle limiting beliefs, conquer fear, and build confidence that survives a bad day.',
         forYou: ['Your confidence rises and falls with your results', 'Negative self-talk runs the show under pressure', 'You want to do the work, not just read about it'],
         inside: ['Challenge negative self-talk and fear of judgment', 'Set SMART goals for your confidence journey', 'Master affirmations and visualization that stick', 'Build a support network that sustains growth'],
-        reviews: [{ q: 'The exercises transformed my self-doubt into genuine confidence. Worth every penny.', a: 'Alex T.', r: 'Entrepreneur' }, { q: 'Practical, science-backed, and easy to follow. A must-have.', a: 'Rachel P.', r: 'Marketing Pro' }],
+        reviews: [],
     },
     {
         slug: 'jzzsp', title: 'Unlocking Resilient Confidence', accent: '#eab308', price: '$17',
@@ -52,7 +52,7 @@ const PRODUCTS = [
         hook: 'Build a mindset that thrives under pressure and turns adversity into an advantage, in sport, business, and life.',
         forYou: ['One setback knocks you off for days', 'You perform in practice but fold in competition', 'You want confidence built on more than applause'],
         inside: ['Replace fleeting confidence with deep, intrinsic belief', "Master visualization and the 'Give Your Best' philosophy", 'Turn criticism and setbacks into fuel', 'Thrive under pressure with grace and grit'],
-        reviews: [{ q: 'This gave me the mental tools to perform under pressure. A must-read for competitors.', a: 'David L.', r: 'Professional Athlete' }, { q: "The 'Give Your Best' philosophy changed how I approach challenges.", a: 'Emma S.', r: 'Sales Director' }],
+        reviews: [],
     },
     {
         slug: 'zkkptv', title: 'Nurturing Self-Worth', accent: '#ef4444', price: '$17',
@@ -60,7 +60,7 @@ const PRODUCTS = [
         hook: 'Raise a child who believes in themselves, handles setbacks with strength, and knows their worth is not a scoreboard.',
         forYou: ['You worry your kid ties their value to winning', 'You want to build real confidence, not empty praise', 'You are a parent or educator who wants a clear method'],
         inside: ['The psychology behind self-esteem development', 'Everyday strategies for healthy self-talk', 'Handle criticism, comparison, and perfectionism', "Build resilience through the power of 'yet'"],
-        reviews: [{ q: 'This gave me the confidence to help my child build genuine self-esteem. Highly practical.', a: 'Patricia W.', r: 'Parent & Educator' }, { q: 'Research-backed and easy to implement. My students have benefited tremendously.', a: 'Mark T.', r: 'School Counselor' }],
+        reviews: [],
     },
     {
         slug: 'ryzhc', title: 'Physiological Peak Performance Blueprint', accent: '#8b5cf6', price: '$17',
@@ -68,7 +68,7 @@ const PRODUCTS = [
         hook: "Harness your body's own systems for more strength, endurance, and efficiency, backed by real physiology.",
         forYou: ['You train hard but want the science to train smart', 'You want the why behind performance, not just drills', 'You are a coach or athlete chasing real gains'],
         inside: ['Optimize energy systems for power or endurance', 'Enhance cardiovascular and respiratory efficiency', 'Master neuromuscular adaptation for strength', 'Apply physiology-backed strategies to training'],
-        reviews: [{ q: 'The science is incredible. It helped me optimize my training and see real results.', a: 'Carlos M.', r: 'Endurance Athlete' }, { q: "Finally explains the why behind performance. Game-changing for coaches.", a: 'Dr. Lisa H.', r: 'Sports Physiologist' }],
+        reviews: [],
     },
     {
         slug: 'boced', title: "The ADHD Athlete's Edge", accent: '#ec4899', price: '$17',
@@ -76,7 +76,7 @@ const PRODUCTS = [
         hook: 'Stop fighting your brain. Channel hyperactivity and focus into peak performance with routines built for an ADHD mind.',
         forYou: ['Game-day distraction wrecks your focus', 'Generic advice never fits how your brain works', 'You want to train with your ADHD, not against it'],
         inside: ['Build focus and cut game-day distractions', 'Tools for managing emotional overwhelm', 'Routines designed for an ADHD brain', 'Nutrition and recovery for neurodiverse athletes'],
-        reviews: [{ q: 'This turned my weakness into my greatest strength. Finally something that fits my brain.', a: 'Tyler J.', r: 'College Athlete' }, { q: 'The routines are built for how my brain actually works. Finally, something that makes sense.', a: 'Megan R.', r: 'Track & Field' }],
+        reviews: [],
     },
 ];
 
@@ -85,11 +85,21 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function page(p) {
     const forYou = p.forYou.map((x) => `<li><span class="tick" aria-hidden="true">✓</span><span>${esc(x)}</span></li>`).join('');
     const inside = p.inside.map((x) => `<li><span class="tick" aria-hidden="true">✓</span><span>${esc(x)}</span></li>`).join('');
-    const reviews = p.reviews.map((r) => `
+    const reviews = (p.reviews ?? []).map((r) => `
       <figure class="review reveal">
         <blockquote>&ldquo;${esc(r.q)}&rdquo;</blockquote>
         <figcaption><strong>${esc(r.a)}</strong><span>${esc(r.r)}</span></figcaption>
       </figure>`).join('');
+    const reviewsSection = reviews
+        ? `
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Proof</span>
+      <h2>What readers say</h2>
+      <div class="reviews">${reviews}</div>
+    </div>
+  </section>`
+        : '';
 
     return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -221,15 +231,7 @@ function page(p) {
       </div>
     </div>
   </section>
-
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">Proof</span>
-      <h2>What readers say</h2>
-      <div class="reviews">${reviews}</div>
-    </div>
-  </section>
-
+${reviewsSection}
   <section>
     <div class="wrap center reveal">
       <span class="eyebrow">No risk</span>

@@ -62,18 +62,7 @@ export const books: Book[] = [
             "Build unshakable mental resilience.",
             "Create a personalized plan for consistent peak performance."
         ],
-        reviews: [
-            {
-                quote: "A lifeline for anyone striving to excel. It isn't a quick fix; it's a lifelong toolkit.",
-                author: "Sarah M.",
-                role: "Competitive Athlete"
-            },
-            {
-                quote: "Finally, a book that addresses the mental game with real, actionable strategies. Highly recommend!",
-                author: "Jennifer K.",
-                role: "Performance Coach"
-            }
-        ],
+        reviews: [],
         palette: {
             primary: "#d97706", // Amber-600
             secondary: "#1c1917" // Stone-900
@@ -96,18 +85,7 @@ export const books: Book[] = [
             "Learn from mistakes and keep going",
             "Use 'yet' to build a growth mindset"
         ],
-        reviews: [
-            {
-                quote: "My 7-year-old loves Leo and Maya! This book taught her how to handle disappointment in sports.",
-                author: "Parent Review",
-                role: "Amazon Verified Purchase"
-            },
-            {
-                quote: "Perfect for teaching kids resilience. The balloon breathing technique works wonders!",
-                author: "Teacher Review",
-                role: "Elementary School Teacher"
-            }
-        ],
+        reviews: [],
         palette: { primary: "#0ea5e9", secondary: "#1c1917" },
         price: "$12",
         category: "parents-kids"
@@ -147,13 +125,7 @@ export const books: Book[] = [
             "Turn criticism and setbacks into catalysts for growth",
             "Thrive in high-pressure environments with grace and grit"
         ],
-        reviews: [
-            {
-                quote: "This book gave me the mental tools to perform under pressure. A must-read for anyone in competitive environments.",
-                author: "David L.",
-                role: "Professional Athlete"
-            },
-        ],
+        reviews: [],
         palette: { primary: "#eab308", secondary: "#1c1917" },
         price: "$17",
         category: "athletes"
@@ -173,18 +145,7 @@ export const books: Book[] = [
             "Guidance on handling criticism, comparison, and perfectionism",
             "Build resilience through failure and learning 'the power of yet'"
         ],
-        reviews: [
-            {
-                quote: "As a parent, this book gave me the confidence to help my child build genuine self-esteem. Highly practical!",
-                author: "Patricia W.",
-                role: "Parent & Educator"
-            },
-            {
-                quote: "The strategies in this book are backed by research and easy to implement. My students have benefited tremendously.",
-                author: "Mark T.",
-                role: "School Counselor"
-            }
-        ],
+        reviews: [],
         palette: { primary: "#ef4444", secondary: "#1c1917" },
         price: "$17",
         category: "parents-kids"
@@ -204,18 +165,7 @@ export const books: Book[] = [
             "Master neuromuscular adaptations for strength and precision",
             "Apply physiology-backed strategies to real-world training"
         ],
-        reviews: [
-            {
-                quote: "The science in this book is incredible. It helped me optimize my training and see real results!",
-                author: "Carlos M.",
-                role: "Endurance Athlete"
-            },
-            {
-                quote: "Finally, a book that explains the 'why' behind performance training. Game-changing for coaches!",
-                author: "Dr. Lisa H.",
-                role: "Sports Physiologist"
-            }
-        ],
+        reviews: [],
         palette: { primary: "#8b5cf6", secondary: "#1c1917" },
         price: "$17",
         category: "athletes"
@@ -235,18 +185,7 @@ export const books: Book[] = [
             "Design routines that actually work for an ADHD brain",
             "Nutrition and recovery strategies tailored for neurodiverse athletes"
         ],
-        reviews: [
-            {
-                quote: "As an athlete with ADHD, this book gave me the tools to turn my 'weakness' into my greatest strength!",
-                author: "Tyler J.",
-                role: "College Athlete"
-            },
-            {
-                quote: "The routines in this book are specifically designed for how my brain works. Finally, something that makes sense!",
-                author: "Megan R.",
-                role: "Track & Field Competitor"
-            }
-        ],
+        reviews: [],
         palette: { primary: "#ec4899", secondary: "#1c1917" },
         price: "$17",
         category: "athletes"
