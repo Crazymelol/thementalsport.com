@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ComponentProps, type MouseEvent } from 'react';
 import { trackBeginCheckout } from '@/lib/analytics';
-import { trackMetaInitiateCheckout } from '@/lib/metaPixel';
 import { withStoredUtms } from '@/lib/utm';
 
 type CheckoutLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
@@ -34,7 +33,6 @@ export default function CheckoutLink({
             setCheckoutHref(nextHref);
         }
         trackBeginCheckout(productName, price);
-        trackMetaInitiateCheckout(productName, price);
         onClick?.(event);
     }
 
