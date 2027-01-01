@@ -18,6 +18,13 @@ declare global {
     }
 }
 
+function callFbq(...args: unknown[]): void {
+    if (!hasAdvertisingConsent() || typeof window.fbq !== 'function') return;
+    window.fbq(...args);
+}
+
+// Wrap only after consent is withdrawn. Replacing window.fbq while the pixel is
+// active stops Meta from sending /tr events.
 function guardFbq(): void {
     if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
     const current = window.fbq;
@@ -37,11 +44,6 @@ function guardFbq(): void {
     window._fbq = guarded;
 }
 
-function callFbq(...args: unknown[]): void {
-    if (!hasAdvertisingConsent() || typeof window.fbq !== 'function') return;
-    window.fbq(...args);
-}
-
 export function stopMetaPixel(): void {
     if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
     if (Array.isArray(window.fbq.queue)) window.fbq.queue.length = 0;
@@ -51,7 +53,6 @@ export function stopMetaPixel(): void {
 export function loadMetaPixel(pixelId: string): void {
     if (typeof window === 'undefined' || !pixelId || !hasAdvertisingConsent()) return;
     if (window.fbq) {
-        guardFbq();
         callFbq('track', 'PageView');
         return;
     }
@@ -71,10 +72,6 @@ export function loadMetaPixel(pixelId: string): void {
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    script.addEventListener('load', () => {
-        if (hasAdvertisingConsent()) guardFbq();
-        else stopMetaPixel();
-    });
     const firstScript = document.getElementsByTagName('script')[0];
     firstScript?.parentNode?.insertBefore(script, firstScript);
 

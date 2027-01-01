@@ -34,7 +34,7 @@ function readStoredUtms(): UtmMap {
 export function isGumroadCheckoutUrl(href: string): boolean {
     try {
         const url = new URL(href, 'https://thementalsport.com');
-        return url.hostname === 'notarasio.gumroad.com';
+        return url.hostname === 'notarasio.gumroad.com' || url.hostname === 'gumroad.com' || url.hostname === 'www.gumroad.com';
     } catch {
         return href.includes('notarasio.gumroad.com');
     }

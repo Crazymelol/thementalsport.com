@@ -7,6 +7,7 @@ import ExitIntentPopup from "@/components/ExitIntentPopup";
 import StickyBar from "@/components/StickyBar";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 import MetaPixel from "@/components/MetaPixel";
+import GumroadCheckoutTracker from "@/components/GumroadCheckoutTracker";
 import UtmCapture from "@/components/UtmCapture";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -83,6 +84,7 @@ export default function RootLayout({
         <StickyBar />
         <UtmCapture />
         <MetaPixel />
+        <GumroadCheckoutTracker />
         <CookieConsentBanner />
         <Analytics />
       </body>
