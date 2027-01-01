@@ -156,7 +156,7 @@ export default async function BookPage({ params }: PageProps) {
             </section>
 
             {/* 2. CUSTOMER REVIEWS */}
-            <section className="py-24 bg-white">
+            <section className={`${book.reviews.length > 0 ? 'py-24' : 'pb-24'} bg-white`}>
                 <div className="container mx-auto px-6 max-w-6xl">
                     {book.reviews.length > 0 && (
                         <>

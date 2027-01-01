@@ -253,7 +253,7 @@ def main():
     description = (
         f"{hook}\n\n"
         f"📘 Get the book: {checkout_url}\n"
-        f"🛒 Full details & reviews: {book_url}\n\n"
+        f"🛒 Full details: {book_url}\n\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"🧠 I'm Giannis Notaras — Sport Psychology expert & author of 8 books on mental performance.\n"
         f"I help athletes, coaches and sports parents master the mental game.\n\n"
