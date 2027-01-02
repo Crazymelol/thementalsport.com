@@ -89,6 +89,8 @@ h6 {
 
 .cinematic-hero-parallax {
   inset: -8% 0;
+  /* Keep the poster from covering the full viewport so Chrome can treat the img as LCP. */
+  top: 1px;
   will-change: transform;
 }
 

@@ -83,7 +83,16 @@ export default function CinematicHeroBackdrop({
         let cancelIdle = () => {};
         if (enableVideo && !reduceMotion && !connectionIsSlow()) {
             const startVideo = () => {
-                cancelIdle = afterFirstPaintOrIdle(() => setUseVideo(true));
+                const poster = mediaRef.current?.querySelector('img');
+                const begin = () => {
+                    cancelIdle = afterFirstPaintOrIdle(() => setUseVideo(true));
+                };
+                if (poster && !poster.complete) {
+                    poster.addEventListener('load', begin, { once: true });
+                    cancelIdle = () => poster.removeEventListener('load', begin);
+                    return;
+                }
+                begin();
             };
             if (document.readyState === 'complete') startVideo();
             else window.addEventListener('load', startVideo, { once: true });
