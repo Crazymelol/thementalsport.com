@@ -149,7 +149,7 @@ export default function FreeGuidePage() {
                                 href={plan.checkoutUrl}
                                 productName={plan.title}
                                 price={plan.price}
-                                className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest hover:text-zinc-600 transition-colors whitespace-nowrap"
+                                className="cta-flip inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest hover:text-red-700 whitespace-nowrap"
                             >
                                 Get the $97 plan <ArrowRight className="w-4 h-4" />
                             </CheckoutLink>

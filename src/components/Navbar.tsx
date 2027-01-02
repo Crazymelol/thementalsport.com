@@ -49,9 +49,9 @@ export default function Navbar() {
                     <Link
                         href="/free-guide"
                         className={`px-6 py-2 rounded-none font-bold text-xs uppercase tracking-widest transition-all ${scrolled
-                            ? 'bg-zinc-900 text-white hover:bg-black'
-                            : 'bg-white text-zinc-900 hover:bg-zinc-200'
-                            }`}
+                            ? 'bg-zinc-900 text-white'
+                            : 'bg-white text-zinc-900'
+                            } cta-flip ${scrolled ? 'cta-flip-solid' : 'cta-flip-light'}`}
                     >
                         Get the free guide
                     </Link>

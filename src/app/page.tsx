@@ -9,6 +9,9 @@ import { offers } from '@/data/offers';
 import CheckoutLink from '@/components/CheckoutLink';
 import SkoolCommunityCTA from '@/components/SkoolCommunityCTA';
 import { COURSE_PAGE_DRAFT } from '@/data/course';
+import CinematicHeroBackdrop from '@/components/CinematicHeroBackdrop';
+import Reveal from '@/components/Reveal';
+import TrustBadges from '@/components/TrustBadges';
 
 
 const HOMEPAGE_BOOK_IDS = ['the-competition-protocol', 'mental-blocks', 'confidence-building'];
@@ -24,10 +27,12 @@ export default function AuthorHome() {
         <main className="min-h-screen bg-white selection:bg-zinc-900 selection:text-white">
 
             {/* 1. AUTHOR HERO */}
-            <section className="bg-zinc-950 text-white pt-20 pb-24 lg:pt-28 lg:pb-36 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_35%,_rgba(220,38,38,0.22),_transparent_45%)] pointer-events-none"></div>
-                <div className="absolute top-1/4 right-10 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(245,158,11,0.12),_transparent_70%)] pointer-events-none"></div>
-                <div className="absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-800/10 via-zinc-950/40 to-zinc-950 pointer-events-none"></div>
+            <section className="cinematic-hero bg-zinc-950 text-white pt-20 pb-24 lg:pt-28 lg:pb-36 relative overflow-hidden">
+                <CinematicHeroBackdrop
+                    posterSrc="/hero/giannis-portrait.jpg"
+                    posterAlt=""
+                    objectPosition="68% 28%"
+                />
 
                 <div className="container mx-auto px-6 max-w-7xl relative z-10">
                     <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -39,7 +44,7 @@ export default function AuthorHome() {
                                 <span>Free guide · The Reset Between Points</span>
                             </div>
 
-                            <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-black uppercase tracking-tighter leading-[0.92]">
+                            <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold uppercase tracking-tighter leading-[0.92]">
                                 Great In Practice.<br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-400 drop-shadow-[0_4px_30px_rgba(239,68,68,0.35)]">
                                     Gone In Games.
@@ -51,10 +56,12 @@ export default function AuthorHome() {
                             </p>
 
                             <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
-                                <Link href="/free-guide" className="w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white font-black hover:brightness-110 transition-all uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(239,68,68,0.4)] rounded-xl text-center">
+                                <Link href="/free-guide" className="cta-flip cta-flip-solid w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white font-black uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(239,68,68,0.4)] rounded-xl text-center">
                                     Get the free guide →
                                 </Link>
                             </div>
+
+                            <TrustBadges />
 
                             <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-zinc-400 font-semibold uppercase tracking-wider">
                                 <span>Free Instant PDF Access</span>
@@ -79,7 +86,7 @@ export default function AuthorHome() {
 
             {/* FREE GUIDE: The Reset Between Points */}
             <section className="py-20 bg-zinc-50 border-b border-zinc-200">
-                <div className="container mx-auto px-6 max-w-4xl md:flex md:items-center md:justify-between gap-12">
+                <Reveal className="container mx-auto px-6 max-w-4xl md:flex md:items-center md:justify-between gap-12">
                     <div className="mb-8 md:mb-0">
                         <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-400 mb-3">Free guide for coaches, parents and athletes</p>
                         <h2 className="text-3xl md:text-4xl font-black text-zinc-900 uppercase tracking-tighter mb-4">The Reset Between Points</h2>
@@ -89,26 +96,27 @@ export default function AuthorHome() {
                     </div>
                     <Link
                         href="/free-guide"
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm hover:bg-black transition-colors whitespace-nowrap"
+                        className="cta-flip cta-flip-solid inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm whitespace-nowrap"
                     >
                         Get the free guide <ArrowRight className="w-4 h-4" />
                     </Link>
-                </div>
+                </Reveal>
             </section>
 
             {/* NEW: LATEST INSIGHTS (Articles) */}
             <section className="py-24 container mx-auto px-6 border-b border-zinc-200">
-                <div className="flex items-center justify-between mb-16">
+                <Reveal className="flex items-center justify-between mb-16">
                     <h2 className="text-4xl font-black text-zinc-900 uppercase tracking-tighter">Latest Insights</h2>
                     <div className="hidden md:flex h-px bg-zinc-200 flex-1 ml-12 mr-8"></div>
                     <Link href="/blog" className="text-sm font-bold uppercase tracking-widest hover:text-zinc-600 transition-colors flex items-center gap-2">
                         View All <ArrowRight className="w-4 h-4" />
                     </Link>
-                </div>
+                </Reveal>
 
                 <div className="grid md:grid-cols-3 gap-12">
-                    {latestArticles.map((article) => (
-                        <Link href={`/blog/${article.slug}`} key={article.slug} className="group block space-y-4">
+                    {latestArticles.map((article, index) => (
+                        <Reveal key={article.slug} delayMs={index * 90}>
+                        <Link href={`/blog/${article.slug}`} className="group block space-y-4">
                             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
                                 <span>{article.date.split('T')[0]}</span>
                                 <span className="w-1 h-1 bg-zinc-300 rounded-full"></span>
@@ -124,6 +132,7 @@ export default function AuthorHome() {
                                 Read More <ArrowRight className="w-3 h-3" />
                             </div>
                         </Link>
+                        </Reveal>
                     ))}
                 </div>
             </section>
@@ -131,31 +140,33 @@ export default function AuthorHome() {
             {/* DIRECT SUPPORT OFFERS */}
             <section id="offers" className="py-24 bg-zinc-950 text-white border-y border-zinc-800">
                 <div className="container mx-auto px-6 max-w-6xl">
-                    <div className="max-w-3xl mb-14">
+                    <Reveal className="max-w-3xl mb-14">
                         <p className="text-xs font-black uppercase tracking-[0.3em] text-red-400 mb-4">Ready to work on it?</p>
                         <h2 className="text-4xl lg:text-6xl font-black uppercase tracking-tighter leading-none">Choose your next move.</h2>
                         <p className="text-zinc-400 text-lg mt-6 max-w-2xl leading-relaxed">
                             Start with a clear plan or bring one specific performance problem to a focused one-to-one session.
                         </p>
-                    </div>
+                    </Reveal>
                     <div className="grid md:grid-cols-2 gap-6">
-                        {offers.map((offer) => (
-                            <div key={offer.id} className="border border-zinc-700 p-8 lg:p-10 flex flex-col" style={{ borderTopColor: offer.accent, borderTopWidth: '4px' }}>
+                        {offers.map((offer, index) => (
+                            <Reveal key={offer.id} delayMs={index * 100} className="h-full">
+                            <div className="border border-zinc-700 p-8 lg:p-10 flex flex-col h-full" style={{ borderTopColor: offer.accent, borderTopWidth: '4px' }}>
                                 <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-500 mb-5">{offer.label}</p>
                                 <h3 className="text-2xl lg:text-3xl font-black uppercase tracking-tighter leading-tight">{offer.title}</h3>
                                 <p className="text-zinc-400 leading-relaxed mt-5 flex-1">{offer.description}</p>
                                 <div className="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-zinc-800">
                                     <span className="text-3xl font-black">{offer.price}</span>
-                                    <CheckoutLink href={offer.checkoutUrl} productName={offer.title} price={offer.price} className="inline-flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 font-black uppercase tracking-widest text-xs hover:bg-zinc-200 transition-colors">
+                                    <CheckoutLink href={offer.checkoutUrl} productName={offer.title} price={offer.price} className={`inline-flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 font-black uppercase tracking-widest text-xs ${offer.price === '$97' ? 'cta-flip cta-flip-light' : 'hover:bg-zinc-200 transition-colors'}`}>
                                         Get started <ArrowRight className="w-4 h-4" />
                                     </CheckoutLink>
                                 </div>
                             </div>
+                            </Reveal>
                         ))}
                     </div>
                     <p className="text-zinc-600 text-xs uppercase tracking-widest mt-8">Secure checkout powered by Gumroad</p>
                     <div className="flex flex-wrap gap-6 mt-6 text-xs font-black uppercase tracking-widest">
-                        <Link href="/course" className="text-red-400 hover:text-red-300 transition-colors">See the full course <ArrowRight className="inline w-3 h-3" /></Link>
+                        <Link href="/course" className="cta-flip text-red-400 hover:text-white transition-colors">See the full course <ArrowRight className="inline w-3 h-3" /></Link>
                         <Link href="/for-parents" className="text-zinc-400 hover:text-white transition-colors">For parents of young athletes <ArrowRight className="inline w-3 h-3" /></Link>
                     </div>
                 </div>
@@ -163,19 +174,19 @@ export default function AuthorHome() {
 
             {/* 2. BOOK CATALOG */}
             <section id="books" className="py-24 container mx-auto px-6 bg-white">
-                <div className="flex items-center justify-between mb-16">
+                <Reveal className="flex items-center justify-between mb-16">
                     <h2 className="text-4xl font-black text-zinc-900 uppercase tracking-tighter">Where To Start</h2>
                     <div className="hidden md:flex h-px bg-zinc-200 flex-1 ml-12 mr-8"></div>
                     <Link href="/books" className="text-sm font-bold uppercase tracking-widest hover:text-zinc-600 transition-colors flex items-center gap-2">
                         View All 8 Books <ArrowRight className="w-4 h-4" />
                     </Link>
-                </div>
+                </Reveal>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {homepageBooks.map((book) => (
+                    {homepageBooks.map((book, index) => (
+                        <Reveal key={book.id} delayMs={index * 110}>
                         <Link
                             href={`/book/${book.id}`}
-                            key={book.id}
                             style={{ '--accent': book.palette.primary } as React.CSSProperties}
                             className="group block"
                         >
@@ -211,21 +222,22 @@ export default function AuthorHome() {
                                 </div>
                             </div>
                         </Link>
+                        </Reveal>
                     ))}
                 </div>
             </section>
 
             {/* Free community. Kept below the hero and the course offer. */}
             <section className="py-16 bg-white border-t border-zinc-200">
-                <div className="container mx-auto px-6 max-w-4xl">
+                <Reveal className="container mx-auto px-6 max-w-4xl">
                     <SkoolCommunityCTA location="home" />
-                </div>
+                </Reveal>
             </section>
 
             {/* 3. ABOUT AUTHOR */}
             <section id="about" className="py-24 bg-zinc-50 border-t border-zinc-200">
                 <div className="container mx-auto px-6">
-                    <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <Reveal className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
                         {/* Image Side - Featured Work */}
                         <div className="aspect-[3/4] bg-zinc-900 rounded-none relative overflow-hidden group shadow-2xl flex items-center justify-center p-12">
                             <Image
@@ -263,7 +275,7 @@ export default function AuthorHome() {
                                 <a href="https://www.instagram.com/giannisnotaras/" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-zinc-950 transition-colors uppercase text-sm font-black tracking-widest">Instagram</a>
                             </div>
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </section>
 
