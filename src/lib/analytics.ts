@@ -1,7 +1,10 @@
+import { hasAdvertisingConsent } from '@/lib/consent';
+
 type Gtag = (command: 'event', eventName: string, params?: Record<string, unknown>) => void;
 
 function getGtag(): Gtag | undefined {
     if (typeof window === 'undefined') return undefined;
+    if (!hasAdvertisingConsent()) return undefined;
     const candidate = (window as Window & { gtag?: Gtag }).gtag;
     return typeof candidate === 'function' ? candidate : undefined;
 }

@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { gumroadCheckoutProduct } from '@/lib/gumroadCheckout';
 import { trackMetaInitiateCheckout } from '@/lib/metaPixel';
+import { sendAggregate } from '@/lib/aggregate';
 
 const SAME_TAB_DELAY_MS = 300;
 
@@ -18,6 +19,7 @@ export default function GumroadCheckoutTracker() {
             const product = gumroadCheckoutProduct(link.href);
             if (!product) return;
 
+            sendAggregate('buy_click', product.name);
             trackMetaInitiateCheckout(product.name, product.price);
 
             const sameTab = !link.target || link.target === '_self';

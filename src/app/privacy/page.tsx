@@ -14,7 +14,7 @@ export default function PrivacyPage() {
                 <div className="container mx-auto px-6 max-w-3xl">
                     <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-4">Legal</p>
                     <h1 className="text-5xl lg:text-6xl font-black uppercase tracking-tighter">Privacy Policy</h1>
-                    <p className="text-zinc-400 mt-4">Last updated: December 31, 2026</p>
+                    <p className="text-zinc-400 mt-4">Last updated: January 2, 2027</p>
                 </div>
             </section>
 
@@ -66,8 +66,13 @@ export default function PrivacyPage() {
                     </div>
 
                     <div>
+                        <h2 className="text-2xl font-black text-zinc-900 uppercase tracking-tight mb-4">Cookieless statistics</h2>
+                        <p>We count visits and clicks on buy buttons, grouped by day, product and general traffic source (for example TikTok, Instagram or direct visits). These counts use no cookies, store nothing on your device and contain no visitor identifier. We store only daily totals for 90 days, to understand which channels bring visitors. We do not count visits when your browser sends a Global Privacy Control or Do Not Track signal. Vercel Web Analytics also provides cookieless statistics about page views and referring websites.</p>
+                    </div>
+
+                    <div>
                         <h2 className="text-2xl font-black text-zinc-900 uppercase tracking-tight mb-4">Cookies</h2>
-                        <p>This site uses essential cookies and Google Analytics. With your consent, it also uses the Meta Pixel to measure whether our Instagram and Facebook ads lead to visits and purchases. That shares data such as pages viewed and checkout clicks with Meta Platforms. You can decline or change your choice anytime by clearing site data or using the Cookie settings link in the footer. Purchases on Gumroad are covered by Gumroad&apos;s own privacy policy and may use the same pixel.</p>
+                        <p>We use essential storage to remember your cookie choice. Only if you accept, we use Google Analytics and Google cookies, save campaign parameters for the current browser session, and use the Meta Pixel to measure whether our ads lead to visits and purchases. The Meta Pixel shares pages viewed and checkout clicks with Meta Platforms. You can decline or change your choice at any time using the Cookie settings link in the footer. When you follow a link to Gumroad, the link may include a general traffic source so that completed purchases can be attributed to that source. Purchases on Gumroad are covered by Gumroad&apos;s own privacy policy.</p>
                     </div>
 
                     <div>

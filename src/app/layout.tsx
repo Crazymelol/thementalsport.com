@@ -9,8 +9,9 @@ import CookieConsentBanner from "@/components/CookieConsentBanner";
 import MetaPixel from "@/components/MetaPixel";
 import GumroadCheckoutTracker from "@/components/GumroadCheckoutTracker";
 import UtmCapture from "@/components/UtmCapture";
+import AggregateTracker from "@/components/AggregateTracker";
+import ConsentGoogleAnalytics from "@/components/ConsentGoogleAnalytics";
 import { Analytics } from "@vercel/analytics/react";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import MotionChrome from "@/components/MotionChrome";
 
 const geistSans = Geist({
@@ -88,9 +89,10 @@ export default function RootLayout({
         <MetaPixel />
         <GumroadCheckoutTracker />
         <CookieConsentBanner />
+        <AggregateTracker />
         <Analytics />
+        <ConsentGoogleAnalytics />
       </body>
-      <GoogleAnalytics gaId="G-1BMW0D4K52" />
     </html>
   );
 }
