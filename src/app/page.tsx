@@ -34,7 +34,7 @@ export default function AuthorHome() {
             <section className="cinematic-hero bg-zinc-950 text-white pt-20 pb-24 lg:pt-28 lg:pb-36 relative overflow-hidden">
                 <CinematicHeroBackdrop
                     posterSrc="/video/hero-fencing-poster.jpg"
-                    posterAlt=""
+                    posterAlt="Masked sabre fencers in a competition bout"
                     objectPosition="center"
                 />
 

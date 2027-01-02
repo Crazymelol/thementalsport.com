@@ -26,6 +26,7 @@ type CinematicHeroBackdropProps = {
     posterSrc: string;
     posterAlt: string;
     objectPosition?: string;
+    enableVideo?: boolean;
 };
 
 function connectionIsSlow(): boolean {
@@ -69,6 +70,7 @@ export default function CinematicHeroBackdrop({
     posterSrc,
     posterAlt,
     objectPosition = 'center',
+    enableVideo = true,
 }: CinematicHeroBackdropProps) {
     const mediaRef = useRef<HTMLDivElement>(null);
     const layerRef = useRef<HTMLDivElement>(null);
@@ -78,8 +80,17 @@ export default function CinematicHeroBackdrop({
     useEffect(() => {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let cancelStart = () => {};
-        if (!reduceMotion && !connectionIsSlow()) {
-            cancelStart = afterFirstPaintOrIdle(() => setUseVideo(true));
+        let cancelIdle = () => {};
+        if (enableVideo && !reduceMotion && !connectionIsSlow()) {
+            const startVideo = () => {
+                cancelIdle = afterFirstPaintOrIdle(() => setUseVideo(true));
+            };
+            if (document.readyState === 'complete') startVideo();
+            else window.addEventListener('load', startVideo, { once: true });
+            cancelStart = () => {
+                window.removeEventListener('load', startVideo);
+                cancelIdle();
+            };
         }
         if (reduceMotion) {
             return () => cancelStart();
@@ -104,7 +115,7 @@ export default function CinematicHeroBackdrop({
             window.removeEventListener('scroll', onScroll);
             if (frame) window.cancelAnimationFrame(frame);
         };
-    }, []);
+    }, [enableVideo]);
 
     useEffect(() => {
         if (!useVideo) return;
@@ -140,11 +151,12 @@ export default function CinematicHeroBackdrop({
                 <div className="cinematic-hero-kenburns">
                     <Image
                         src={posterSrc}
-                        alt={posterAlt}
+                        alt={posterAlt || 'Hero background'}
                         fill
                         priority
+                        fetchPriority="high"
                         sizes="100vw"
-                        className="object-cover"
+                        className="cinematic-hero-poster object-cover"
                         style={{ objectPosition }}
                     />
                 </div>
