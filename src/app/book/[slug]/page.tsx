@@ -241,7 +241,7 @@ export default async function BookPage({ params }: PageProps) {
             </section>
 
             {/* STICKY BOTTOM BAR (Mobile) */}
-            <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-zinc-200 md:hidden z-50 flex items-center justify-between">
+            <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-zinc-200 md:hidden z-50 flex items-center justify-between" style={{ bottom: 'var(--cookie-banner-height, 0px)' }}>
                 <div className="font-black text-zinc-900 text-xs uppercase tracking-widest max-w-[200px] truncate">{book.title}</div>
                 {book.checkoutUrl ? (
                     <CheckoutLink href={book.checkoutUrl} productName={book.title} price={book.price} className="bg-red-600 text-white text-xs font-black uppercase tracking-widest px-6 py-3 rounded-none">
