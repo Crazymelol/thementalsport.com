@@ -43,6 +43,10 @@ jobs:
       - name: Install dependencies
         run: npm ci || npm install
 
+      # Static export cannot host a POST route. Production on Vercel keeps /api/track.
+      - name: Exclude the aggregate tracking route from the static export
+        run: rm -rf src/app/api/track
+
       - name: Build static export
         env:
           STATIC_EXPORT: '1'

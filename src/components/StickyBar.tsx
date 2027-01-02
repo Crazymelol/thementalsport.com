@@ -26,7 +26,7 @@ export default function StickyBar() {
 
     return (
         <>
-            <div className="fixed bottom-0 left-0 right-0 z-40 bg-zinc-950 text-white border-t-2 border-red-600 shadow-2xl animate-in slide-in-from-bottom duration-500">
+            <div className="fixed bottom-0 left-0 right-0 z-40 bg-zinc-950 text-white border-t-2 border-red-600 shadow-2xl animate-in slide-in-from-bottom duration-500" style={{ bottom: 'var(--cookie-banner-height, 0px)' }}>
                 <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4 max-w-5xl">
                     <div className="flex items-center gap-3 min-w-0">
                         <div className="w-8 h-8 bg-red-600 flex items-center justify-center flex-shrink-0">
