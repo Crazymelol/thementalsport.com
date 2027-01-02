@@ -42,14 +42,14 @@ export default function AuthorHome() {
                     <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
                         
                         {/* LEFT COLUMN: THE HARD-HITTING COPY & CTAS */}
-                        <div className="lg:col-span-7 text-center lg:text-left space-y-7">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600/25 via-red-600/15 to-transparent border border-red-500/40 text-red-300 text-xs font-black uppercase tracking-[0.2em] rounded-full shadow-[0_0_20px_rgba(239,68,68,0.2)]">
+                        <div className="lg:col-span-7 text-center lg:text-left flex flex-col gap-7">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600/25 via-red-600/15 to-transparent border border-red-500/40 text-red-300 text-xs font-black uppercase tracking-[0.2em] rounded-full shadow-[0_0_20px_rgba(239,68,68,0.2)] max-md:order-1">
                                 <Star className="w-3.5 h-3.5 fill-red-400 text-red-400" />
                                 <span>Free guide · The Reset Between Points</span>
                             </div>
 
                             <HeroHeadline
-                                className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold uppercase tracking-tighter leading-[0.92]"
+                                className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold uppercase tracking-tighter leading-[0.92] max-md:order-2"
                                 lines={[
                                     'Great In Practice.',
                                     <span key="gone" className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-400 drop-shadow-[0_4px_30px_rgba(239,68,68,0.35)]">
@@ -58,21 +58,25 @@ export default function AuthorHome() {
                                 ]}
                             />
 
-                            <p className="text-lg sm:text-xl lg:text-2xl text-zinc-300 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            <p className="text-lg sm:text-xl lg:text-2xl text-zinc-300 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed max-md:order-5">
                                 That gap is not talent and it is not effort. It is nervous system regulation—a skill almost nobody trains. Start with the free guide, The Reset Between Points.
                             </p>
 
-                            <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+                            <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center max-md:order-3 max-md:pt-0">
                                 <Link href="/free-guide" className="cta-flip cta-flip-solid cta-magnetic cta-shimmer w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white font-black uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(239,68,68,0.4)] rounded-xl text-center">
                                     Get the free guide →
                                 </Link>
                             </div>
 
-                            <ResetBreath />
+                            <div className="max-md:order-4">
+                                <ResetBreath />
+                            </div>
 
-                            <TrustBadges />
+                            <div className="max-md:order-6">
+                                <TrustBadges />
+                            </div>
 
-                            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-zinc-400 font-semibold uppercase tracking-wider">
+                            <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-zinc-400 font-semibold uppercase tracking-wider max-md:order-7">
                                 <span>Free Instant PDF Access</span>
                                 <span className="text-zinc-600 hidden sm:inline">•</span>
                                 <span>No Credit Card Required</span>

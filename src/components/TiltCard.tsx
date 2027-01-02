@@ -7,6 +7,8 @@ export default function TiltCard({ children, className = '' }: { children: React
 
     function canTilt() {
         return (
+            window.innerWidth >= 768 &&
+            !window.matchMedia('(pointer: coarse)').matches &&
             window.matchMedia('(pointer: fine)').matches &&
             !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         );

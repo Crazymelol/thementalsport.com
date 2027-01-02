@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://thementalsport.com"),
   title: {
-    default: "Giannis Notaras - Mental Performance Expert & Author",
+    default: "Giannis Notaras - Mental Performance Coach & Author",
     template: "%s | Giannis Notaras"
   },
   description: "Performance expert helping athletes and students overcome mental hurdles. Author of 8 books on mental toughness, confidence, and peak performance.",
@@ -39,21 +39,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://thementalsport.com",
-    siteName: "Giannis Notaras - Mental Performance Expert",
-    title: "Giannis Notaras - Mental Performance Expert & Author",
+    siteName: "Giannis Notaras - Mental Performance Coach",
+    title: "Giannis Notaras - Mental Performance Coach & Author",
     description: "Performance expert helping athletes and students overcome mental hurdles. Author of 8 books on mental toughness, confidence, and peak performance.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Giannis Notaras - Mental Performance Expert"
+        alt: "Giannis Notaras - Mental Performance Coach"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Giannis Notaras - Mental Performance Expert & Author",
+    title: "Giannis Notaras - Mental Performance Coach & Author",
     description: "Performance expert helping athletes and students overcome mental hurdles.",
     images: ["/og-image.png"],
     creator: "@giannisnotaras"

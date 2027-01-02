@@ -20,7 +20,7 @@ export const offers: Offer[] = [
     },
     {
         id: 'coaching-call',
-        title: '60-Minute Sport Psychology Coaching Call',
+        title: '60-Minute Mental Performance Coaching Call',
         description: 'A focused one-to-one session to identify the mental bottleneck and leave with a practical next step.',
         price: '$147',
         checkoutUrl: 'https://notarasio.gumroad.com/l/ezjny',

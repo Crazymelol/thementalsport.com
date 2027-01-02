@@ -7,7 +7,9 @@ export default function MotionChrome() {
 
     useEffect(() => {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const finePointer = window.matchMedia('(pointer: fine)').matches;
+        const mobileOrCoarse =
+            window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+        const finePointer = window.matchMedia('(pointer: fine)').matches && !mobileOrCoarse;
 
         let frame = 0;
         const updateProgress = () => {
