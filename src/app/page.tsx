@@ -12,6 +12,10 @@ import { COURSE_PAGE_DRAFT } from '@/data/course';
 import CinematicHeroBackdrop from '@/components/CinematicHeroBackdrop';
 import Reveal from '@/components/Reveal';
 import TrustBadges from '@/components/TrustBadges';
+import HeroHeadline from '@/components/HeroHeadline';
+import ResetBreath from '@/components/ResetBreath';
+import SportMarquee from '@/components/SportMarquee';
+import TiltCard from '@/components/TiltCard';
 
 
 const HOMEPAGE_BOOK_IDS = ['the-competition-protocol', 'mental-blocks', 'confidence-building'];
@@ -44,22 +48,27 @@ export default function AuthorHome() {
                                 <span>Free guide · The Reset Between Points</span>
                             </div>
 
-                            <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold uppercase tracking-tighter leading-[0.92]">
-                                Great In Practice.<br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-400 drop-shadow-[0_4px_30px_rgba(239,68,68,0.35)]">
-                                    Gone In Games.
-                                </span>
-                            </h1>
+                            <HeroHeadline
+                                className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-semibold uppercase tracking-tighter leading-[0.92]"
+                                lines={[
+                                    'Great In Practice.',
+                                    <span key="gone" className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-400 drop-shadow-[0_4px_30px_rgba(239,68,68,0.35)]">
+                                        Gone In Games.
+                                    </span>,
+                                ]}
+                            />
 
                             <p className="text-lg sm:text-xl lg:text-2xl text-zinc-300 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                                 That gap is not talent and it is not effort. It is nervous system regulation—a skill almost nobody trains. Start with the free guide, The Reset Between Points.
                             </p>
 
                             <div className="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
-                                <Link href="/free-guide" className="cta-flip cta-flip-solid w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white font-black uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(239,68,68,0.4)] rounded-xl text-center">
+                                <Link href="/free-guide" className="cta-flip cta-flip-solid cta-magnetic cta-shimmer w-full sm:w-auto px-9 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 text-white font-black uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(239,68,68,0.4)] rounded-xl text-center">
                                     Get the free guide →
                                 </Link>
                             </div>
+
+                            <ResetBreath />
 
                             <TrustBadges />
 
@@ -84,6 +93,8 @@ export default function AuthorHome() {
                 </div>
             </section>
 
+            <SportMarquee />
+
             {/* FREE GUIDE: The Reset Between Points */}
             <section className="py-20 bg-zinc-50 border-b border-zinc-200">
                 <Reveal className="container mx-auto px-6 max-w-4xl md:flex md:items-center md:justify-between gap-12">
@@ -96,7 +107,7 @@ export default function AuthorHome() {
                     </div>
                     <Link
                         href="/free-guide"
-                        className="cta-flip cta-flip-solid inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm whitespace-nowrap"
+                        className="cta-flip cta-flip-solid cta-magnetic cta-shimmer inline-flex items-center gap-2 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-sm whitespace-nowrap"
                     >
                         Get the free guide <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -115,7 +126,7 @@ export default function AuthorHome() {
 
                 <div className="grid md:grid-cols-3 gap-12">
                     {latestArticles.map((article, index) => (
-                        <Reveal key={article.slug} delayMs={index * 90}>
+                        <Reveal key={article.slug} delayMs={index * 140}>
                         <Link href={`/blog/${article.slug}`} className="group block space-y-4">
                             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-zinc-400">
                                 <span>{article.date.split('T')[0]}</span>
@@ -156,7 +167,7 @@ export default function AuthorHome() {
                                 <p className="text-zinc-400 leading-relaxed mt-5 flex-1">{offer.description}</p>
                                 <div className="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-zinc-800">
                                     <span className="text-3xl font-black">{offer.price}</span>
-                                    <CheckoutLink href={offer.checkoutUrl} productName={offer.title} price={offer.price} className={`inline-flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 font-black uppercase tracking-widest text-xs ${offer.price === '$97' ? 'cta-flip cta-flip-light' : 'hover:bg-zinc-200 transition-colors'}`}>
+                                    <CheckoutLink href={offer.checkoutUrl} productName={offer.title} price={offer.price} className={`inline-flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 font-black uppercase tracking-widest text-xs ${offer.price === '$97' ? 'cta-flip cta-flip-light cta-magnetic' : 'hover:bg-zinc-200 transition-colors'}`}>
                                         Get started <ArrowRight className="w-4 h-4" />
                                     </CheckoutLink>
                                 </div>
@@ -184,7 +195,8 @@ export default function AuthorHome() {
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {homepageBooks.map((book, index) => (
-                        <Reveal key={book.id} delayMs={index * 110}>
+                        <Reveal key={book.id} delayMs={index * 160}>
+                        <TiltCard>
                         <Link
                             href={`/book/${book.id}`}
                             style={{ '--accent': book.palette.primary } as React.CSSProperties}
@@ -222,6 +234,7 @@ export default function AuthorHome() {
                                 </div>
                             </div>
                         </Link>
+                        </TiltCard>
                         </Reveal>
                     ))}
                 </div>

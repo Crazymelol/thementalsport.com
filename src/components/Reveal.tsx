@@ -18,7 +18,7 @@ export default function Reveal({ children, className = '', delayMs = 0 }: Reveal
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const rect = node.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.9) {
+        if (rect.top < window.innerHeight * 0.92) {
             setPhase('in');
             return;
         }
@@ -30,7 +30,7 @@ export default function Reveal({ children, className = '', delayMs = 0 }: Reveal
                 setPhase('in');
                 observer.disconnect();
             },
-            { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+            { threshold: 0.16, rootMargin: '0px 0px -8% 0px' },
         );
         observer.observe(node);
         return () => observer.disconnect();

@@ -11,6 +11,7 @@ import GumroadCheckoutTracker from "@/components/GumroadCheckoutTracker";
 import UtmCapture from "@/components/UtmCapture";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import MotionChrome from "@/components/MotionChrome";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -77,6 +78,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <MotionChrome />
         <Navbar />
         {children}
         <Footer />

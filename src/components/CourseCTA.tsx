@@ -18,7 +18,7 @@ export default function CourseCTA({ prominent = false }: { prominent?: boolean }
                 <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
                     <Link
                         href="/course"
-                        className="cta-flip cta-flip-solid inline-flex items-center justify-center gap-2 px-8 py-4 bg-red-600 text-white font-black uppercase tracking-widest text-sm"
+                        className="cta-flip cta-flip-solid cta-magnetic inline-flex items-center justify-center gap-2 px-8 py-4 bg-red-600 text-white font-black uppercase tracking-widest text-sm"
                     >
                         See the course — ${COURSE.price} <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -41,7 +41,7 @@ export default function CourseCTA({ prominent = false }: { prominent?: boolean }
             </p>
             <Link
                 href="/course"
-                className="cta-flip cta-flip-solid inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white font-black uppercase tracking-widest text-xs"
+                className="cta-flip cta-flip-solid cta-magnetic inline-flex items-center gap-2 px-6 py-3 bg-red-600 text-white font-black uppercase tracking-widest text-xs"
             >
                 See the course — ${COURSE.price} <ArrowRight className="w-3 h-3" />
             </Link>

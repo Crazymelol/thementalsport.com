@@ -7,6 +7,9 @@ import { COURSE, COURSE_LESSON_COUNT, COURSE_PAGE_DRAFT, COURSE_SAMPLE_LESSON } 
 import CinematicHeroBackdrop from '@/components/CinematicHeroBackdrop';
 import Reveal from '@/components/Reveal';
 import TrustBadges from '@/components/TrustBadges';
+import HeroHeadline from '@/components/HeroHeadline';
+import SportMarquee from '@/components/SportMarquee';
+import TiltCard from '@/components/TiltCard';
 
 export const metadata: Metadata = {
     title: 'The Mental Performance Protocol | 8-Module Course',
@@ -60,15 +63,18 @@ export default function CoursePage() {
                 />
                 <div className="container mx-auto px-6 max-w-5xl text-center space-y-6 relative z-10">
                     <p className="text-xs font-black uppercase tracking-[0.2em] text-red-400">{COURSE.name}</p>
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold uppercase tracking-tighter leading-none">
-                        Train the mental side<br />
-                        <span className="text-red-500">of competition</span>
-                    </h1>
+                    <HeroHeadline
+                        className="text-4xl sm:text-5xl lg:text-6xl font-semibold uppercase tracking-tighter leading-none"
+                        lines={[
+                            'Train the mental side',
+                            <span key="competition" className="text-red-500">of competition</span>,
+                        ]}
+                    />
                     <p className="text-lg sm:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed">
                         A self-paced course for competitive athletes, including fencers. {COURSE_LESSON_COUNT.full}. Lifetime access. ${COURSE.price}, paid once.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                        <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="cta-flip cta-flip-solid px-10 py-5 bg-red-600 text-white font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+                        <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="cta-flip cta-flip-solid cta-magnetic px-10 py-5 bg-red-600 text-white font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2">
                             {purchaseLabel} <ArrowRight className="w-4 h-4" />
                         </CheckoutLink>
                         <a href="#curriculum" className="cta-flip cta-flip-outline px-10 py-5 border-2 border-zinc-700 text-white font-black uppercase tracking-widest text-sm">
@@ -79,6 +85,8 @@ export default function CoursePage() {
                     <p className="text-zinc-500 text-sm pt-2">Lifetime access</p>
                 </div>
             </section>
+
+            <SportMarquee />
 
             <section className="py-12 sm:py-16 bg-zinc-50 border-b border-zinc-200">
                 <Reveal className="container mx-auto px-6 max-w-3xl">
@@ -131,12 +139,14 @@ export default function CoursePage() {
                     </Reveal>
                     <div className="space-y-4">
                         {modules.map((m, index) => (
-                            <Reveal key={m.num} delayMs={index * 70}>
+                            <Reveal key={m.num} delayMs={index * 110}>
+                            <TiltCard>
                             <div className="bg-white p-5 sm:p-6 border border-zinc-200 hover:border-zinc-900 transition-all flex items-center gap-4 sm:gap-6">
                                 <div className="text-3xl sm:text-4xl font-black text-zinc-200">{String(m.num).padStart(2, '0')}</div>
                                 <h3 className="flex-1 text-lg sm:text-xl font-black text-zinc-900 uppercase tracking-tight">{m.title}</h3>
                                 <Lock className="w-5 h-5 text-zinc-300 shrink-0" />
                             </div>
+                            </TiltCard>
                             </Reveal>
                         ))}
                     </div>

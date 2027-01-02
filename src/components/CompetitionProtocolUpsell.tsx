@@ -33,7 +33,7 @@ export default function CompetitionProtocolUpsell() {
                 href={PLAN_URL}
                 productName="Personalised Mental Performance Plan"
                 price="$97"
-                className="cta-flip cta-flip-light mt-4 inline-flex items-center bg-zinc-900 px-5 py-3 text-xs font-black uppercase tracking-widest text-white"
+                className="cta-flip cta-flip-light cta-magnetic mt-4 inline-flex items-center bg-zinc-900 px-5 py-3 text-xs font-black uppercase tracking-widest text-white"
                 onClick={() => trackUpsellClick('Get the $97 plan', PLAN_URL)}
             >
                 Get the $97 plan
@@ -42,7 +42,7 @@ export default function CompetitionProtocolUpsell() {
                 Prefer a full self-paced course? The Mental Performance Protocol — $297: eight video modules plus one bonus.{' '}
                 <Link
                     href={COURSE_URL}
-                    className="cta-flip font-bold text-zinc-900 underline hover:text-red-700"
+                    className="cta-flip cta-magnetic font-bold text-zinc-900 underline hover:text-red-700"
                     onClick={() => trackUpsellClick('See the course', COURSE_URL)}
                 >
                     See the course
