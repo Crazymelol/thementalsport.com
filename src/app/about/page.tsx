@@ -6,11 +6,11 @@ import { getAllArticles } from '@/lib/blog';
 import { COURSE_PAGE_DRAFT } from '@/data/course';
 
 export const metadata: Metadata = {
-    title: 'About | Mental Performance Expert & Author',
+    title: 'About | Mental Performance Coach & Author',
     description: 'Giannis Notaras is a mental performance expert and author of 8 books on sports psychology, peak performance, and athletic mindset. Founder of The Mental Sport.',
     keywords: ['Giannis Notaras', 'mental performance coach', 'sports psychology author', 'peak performance expert', 'The Mental Sport'],
     openGraph: {
-        title: 'About Giannis Notaras | Mental Performance Expert',
+        title: 'About Giannis Notaras | Mental Performance Coach',
         description: 'Author of 8 books on sports psychology and mental performance. Founder of The Mental Sport.',
         type: 'profile',
     },
@@ -39,7 +39,7 @@ export default function AboutPage() {
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: 'Giannis Notaras',
-        jobTitle: 'Mental Performance Expert & Author',
+        jobTitle: 'Mental Performance Coach & Author',
         description: 'Mental performance expert and author of 8 books on sports psychology and peak performance. Founder of The Mental Sport.',
         url: 'https://thementalsport.com/about',
         sameAs: ['https://thementalsport.com'],

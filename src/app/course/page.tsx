@@ -4,6 +4,12 @@ import { CheckCircle2, ArrowRight, Lock, Award } from 'lucide-react';
 import { Metadata } from 'next';
 import CheckoutLink from '@/components/CheckoutLink';
 import { COURSE, COURSE_LESSON_COUNT, COURSE_PAGE_DRAFT, COURSE_SAMPLE_LESSON } from '@/data/course';
+import CinematicHeroBackdrop from '@/components/CinematicHeroBackdrop';
+import Reveal from '@/components/Reveal';
+import TrustBadges from '@/components/TrustBadges';
+import HeroHeadline from '@/components/HeroHeadline';
+import SportMarquee from '@/components/SportMarquee';
+import TiltCard from '@/components/TiltCard';
 
 export const metadata: Metadata = {
     title: 'The Mental Performance Protocol | 8-Module Course',
@@ -49,31 +55,42 @@ const purchaseFacts = [
 export default function CoursePage() {
     return (
         <main className="min-h-screen bg-white">
-            <section className="bg-zinc-950 text-white py-16 lg:py-28 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,_rgba(220,38,38,0.15),_transparent_50%)]"></div>
+            <section className="cinematic-hero cinematic-hero-course bg-zinc-950 text-white py-16 lg:py-28 relative overflow-hidden">
+                <CinematicHeroBackdrop
+                    posterSrc="/hero/giannis-fencing.jpg"
+                    posterAlt=""
+                    objectPosition="center"
+                    enableVideo={false}
+                />
                 <div className="container mx-auto px-6 max-w-5xl text-center space-y-6 relative z-10">
                     <p className="text-xs font-black uppercase tracking-[0.2em] text-red-400">{COURSE.name}</p>
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-none">
-                        Train the mental side<br />
-                        <span className="text-red-500">of competition</span>
-                    </h1>
+                    <HeroHeadline
+                        className="text-4xl sm:text-5xl lg:text-6xl font-semibold uppercase tracking-tighter leading-none"
+                        lines={[
+                            'Train the mental side',
+                            <span key="competition" className="text-red-500">of competition</span>,
+                        ]}
+                    />
                     <p className="text-lg sm:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed">
                         A self-paced course for competitive athletes, including fencers. {COURSE_LESSON_COUNT.full}. Lifetime access. ${COURSE.price}, paid once.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                        <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="px-10 py-5 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-sm transition-all flex items-center justify-center gap-2">
+                        <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="cta-flip cta-flip-solid cta-magnetic px-10 py-5 bg-red-600 text-white font-black uppercase tracking-widest text-sm flex items-center justify-center gap-2">
                             {purchaseLabel} <ArrowRight className="w-4 h-4" />
                         </CheckoutLink>
-                        <a href="#curriculum" className="px-10 py-5 border-2 border-zinc-700 hover:border-white text-white font-black uppercase tracking-widest text-sm transition-all">
+                        <a href="#curriculum" className="cta-flip cta-flip-outline px-10 py-5 border-2 border-zinc-700 text-white font-black uppercase tracking-widest text-sm">
                             See What&apos;s Inside
                         </a>
                     </div>
+                    <TrustBadges align="center" />
                     <p className="text-zinc-500 text-sm pt-2">Lifetime access</p>
                 </div>
             </section>
 
+            <SportMarquee />
+
             <section className="py-12 sm:py-16 bg-zinc-50 border-b border-zinc-200">
-                <div className="container mx-auto px-6 max-w-3xl">
+                <Reveal className="container mx-auto px-6 max-w-3xl">
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 uppercase tracking-tighter mb-6">
                         {COURSE_PAGE_DRAFT.coach.heading}
                     </h2>
@@ -85,10 +102,11 @@ export default function CoursePage() {
                             {COURSE_PAGE_DRAFT.coach.support}
                         </p>
                     </div>
-                </div>
+                </Reveal>
             </section>
 
             <section className="py-16 sm:py-24 container mx-auto px-6 max-w-5xl">
+                <Reveal>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 uppercase tracking-tighter text-center mb-6">
                     For competitive athletes
                 </h2>
@@ -102,30 +120,35 @@ export default function CoursePage() {
                         'You want the eight modules listed on this page',
                         'You will go through them on your own schedule',
                     ].map((item, i) => (
-                        <div key={i} className="flex gap-4 items-start">
+                        <Reveal key={item} delayMs={i * 80} className="flex gap-4 items-start">
                             <CheckCircle2 className="w-6 h-6 text-red-600 shrink-0 mt-1" />
                             <p className="text-base sm:text-lg text-zinc-700 font-medium">{item}</p>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
+                </Reveal>
             </section>
 
             <section id="curriculum" className="py-16 sm:py-24 bg-zinc-50 border-y border-zinc-200">
                 <div className="container mx-auto px-6 max-w-5xl">
-                    <div className="text-center mb-12 sm:mb-16">
+                    <Reveal className="text-center mb-12 sm:mb-16">
                         <p className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-4">The Curriculum</p>
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 tracking-tighter">
                             {COURSE_LESSON_COUNT.full}
                         </h2>
                         <p className="text-zinc-600 text-base sm:text-lg mt-4">Self-paced. Lifetime access. Progress at your own speed.</p>
-                    </div>
+                    </Reveal>
                     <div className="space-y-4">
-                        {modules.map((m) => (
-                            <div key={m.num} className="bg-white p-5 sm:p-6 border border-zinc-200 hover:border-zinc-900 transition-all flex items-center gap-4 sm:gap-6">
+                        {modules.map((m, index) => (
+                            <Reveal key={m.num} delayMs={index * 110}>
+                            <TiltCard>
+                            <div className="bg-white p-5 sm:p-6 border border-zinc-200 hover:border-zinc-900 transition-all flex items-center gap-4 sm:gap-6">
                                 <div className="text-3xl sm:text-4xl font-black text-zinc-200">{String(m.num).padStart(2, '0')}</div>
                                 <h3 className="flex-1 text-lg sm:text-xl font-black text-zinc-900 uppercase tracking-tight">{m.title}</h3>
                                 <Lock className="w-5 h-5 text-zinc-300 shrink-0" />
                             </div>
+                            </TiltCard>
+                            </Reveal>
                         ))}
                     </div>
                 </div>
@@ -172,7 +195,7 @@ export default function CoursePage() {
                 </div>
                 <div className="mt-8 text-center">
                     <p className="text-zinc-900 text-2xl font-black uppercase tracking-tight">The course: <span className="text-red-600">${COURSE.price}</span></p>
-                    <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="mt-8 inline-flex items-center gap-2 px-10 py-5 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-sm transition-all">
+                    <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="cta-flip cta-flip-solid mt-8 inline-flex items-center gap-2 px-10 py-5 bg-red-600 text-white font-black uppercase tracking-widest text-sm">
                         {purchaseLabel} <ArrowRight className="w-4 h-4" />
                     </CheckoutLink>
                     <p className="text-zinc-400 text-xs mt-4">Lifetime access</p>
@@ -217,7 +240,7 @@ export default function CoursePage() {
                                 </li>
                             ))}
                         </ul>
-                        <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="w-full py-4 text-center font-black uppercase tracking-widest text-sm transition-all bg-red-600 hover:bg-red-700">
+                        <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="cta-flip cta-flip-solid w-full py-4 text-center font-black uppercase tracking-widest text-sm bg-red-600 text-white">
                             {purchaseLabel}
                         </CheckoutLink>
                     </div>
@@ -232,7 +255,7 @@ export default function CoursePage() {
                     <p className="text-lg sm:text-xl text-zinc-400 mb-10">
                         Self-paced. {COURSE_LESSON_COUNT.full}. Lifetime access. ${COURSE.price}, paid once.
                     </p>
-                    <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="inline-flex items-center justify-center gap-2 px-10 sm:px-12 py-5 sm:py-6 bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest text-sm sm:text-base transition-all">
+                    <CheckoutLink href={COURSE.checkoutUrl} productName={COURSE.name} price={COURSE.price} className="cta-flip cta-flip-solid inline-flex items-center justify-center gap-2 px-10 sm:px-12 py-5 sm:py-6 bg-red-600 text-white font-black uppercase tracking-widest text-sm sm:text-base">
                         {purchaseLabel} <ArrowRight className="w-5 h-5" />
                     </CheckoutLink>
                     <p className="text-zinc-500 text-sm mt-6">Lifetime access</p>
