@@ -33,9 +33,9 @@ export default function AuthorHome() {
             {/* 1. AUTHOR HERO */}
             <section className="cinematic-hero bg-zinc-950 text-white pt-20 pb-24 lg:pt-28 lg:pb-36 relative overflow-hidden">
                 <CinematicHeroBackdrop
-                    posterSrc="/hero/giannis-portrait.jpg"
+                    posterSrc="/video/hero-fencing-poster.jpg"
                     posterAlt=""
-                    objectPosition="68% 28%"
+                    objectPosition="center"
                 />
 
                 <div className="container mx-auto px-6 max-w-7xl relative z-10">

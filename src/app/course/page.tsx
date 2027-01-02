@@ -57,9 +57,9 @@ export default function CoursePage() {
         <main className="min-h-screen bg-white">
             <section className="cinematic-hero cinematic-hero-course bg-zinc-950 text-white py-16 lg:py-28 relative overflow-hidden">
                 <CinematicHeroBackdrop
-                    posterSrc="/hero/giannis-fencing.jpg"
+                    posterSrc="/video/hero-fencing-poster.jpg"
                     posterAlt=""
-                    objectPosition="center 22%"
+                    objectPosition="center"
                 />
                 <div className="container mx-auto px-6 max-w-5xl text-center space-y-6 relative z-10">
                     <p className="text-xs font-black uppercase tracking-[0.2em] text-red-400">{COURSE.name}</p>
