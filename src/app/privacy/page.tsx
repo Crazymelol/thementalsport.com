@@ -49,6 +49,7 @@ export default function PrivacyPage() {
                         <ul className="list-disc pl-6 space-y-2">
                             <li><strong>Kit (formerly ConvertKit)</strong> — to manage our email list. <a href="https://kit.com/privacy" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Kit Privacy Policy</a></li>
                             <li><strong>Vercel</strong> — to host our website. <a href="https://vercel.com/legal/privacy-policy" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Vercel Privacy Policy</a></li>
+                            <li><strong>Upstash</strong> — to store daily totals of cookieless visit and buy-click counts. <a href="https://upstash.com/trust/privacy.pdf" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Upstash Privacy Policy</a></li>
                             <li><strong>Gumroad</strong> — product checkouts and payments are processed by Gumroad. Gumroad handles payment data. <a href="https://gumroad.com/privacy" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Gumroad Privacy Policy</a></li>
                             <li><strong>Amazon</strong> — books are sold and fulfilled by Amazon. Their privacy policy applies to book purchases.</li>
                             <li><strong>Pinterest, LinkedIn, Instagram</strong> — used for content distribution. Their respective privacy policies apply.</li>
@@ -67,7 +68,7 @@ export default function PrivacyPage() {
 
                     <div>
                         <h2 className="text-2xl font-black text-zinc-900 uppercase tracking-tight mb-4">Cookieless statistics</h2>
-                        <p>We count visits and clicks on buy buttons, grouped by day, product and general traffic source (for example TikTok, Instagram or direct visits). These counts use no cookies, store nothing on your device and contain no visitor identifier. We store only daily totals for 90 days, to understand which channels bring visitors. We do not count visits when your browser sends a Global Privacy Control or Do Not Track signal. Vercel Web Analytics also provides cookieless statistics about page views and referring websites.</p>
+                        <p>We count visits and clicks on buy buttons, grouped by day, product and general traffic source (for example TikTok, Instagram or direct visits). These counts use no cookies, store nothing on your device and contain no visitor identifier. We store only daily totals with our storage provider, Upstash, for 90 days, to understand which channels bring visitors. We do not count visits when your browser sends a Global Privacy Control or Do Not Track signal. Vercel Web Analytics also provides cookieless statistics about page views and referring websites.</p>
                     </div>
 
                     <div>
